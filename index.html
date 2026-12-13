@@ -141,6 +141,10 @@ section{padding:74px 0}
 .enquiry p{color:#39424e;margin-bottom:12px}
 .contact-box{background:var(--cream);border:1px dashed var(--gold);border-radius:18px;padding:20px 22px;margin-top:20px}
 .contact-box b{color:var(--navy)}
+.contact-box a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+.contact-box a:hover{color:var(--navy)}
+footer a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+footer a:hover{color:var(--gold2)}
 form{background:#fff;border:1px solid #e8edf5;border-radius:24px;box-shadow:var(--shadow);padding:30px}
 form label{display:block;font-weight:700;color:var(--navy);margin:16px 0 6px}
 form label:first-child{margin-top:0}
@@ -273,11 +277,12 @@ footer{background:#041e48;color:#c9d9f5;padding:46px 0 30px}
   <div class="wrap enquiry">
     <div>
       <h2>ডিলারশিপ ও পাইকারি</h2>
-      <p>আপনার এলাকায় আলমুরাজের পণ্য পৌঁছে দিতে চান? ডিলারশিপ বা পাইকারি ক্রয়ের জন্য নিচের ফর্মটি পূরণ করুন — তৈরি বার্তাটি কপি করে আমাদের Facebook পেজে পাঠিয়ে দিন।</p>
+      <p>আপনার এলাকায় আলমুরাজের পণ্য পৌঁছে দিতে চান? ডিলারশিপ বা পাইকারি ক্রয়ের জন্য নিচের ফর্মটি পূরণ করুন — তৈরি বার্তাটি কপি করে আমাদের <a href="https://www.facebook.com/profile.php?id=61594543751893" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px">Facebook পেজে</a> পাঠিয়ে দিন, অথবা <a href="mailto:almurajfood@gmail.com" style="color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px">almurajfood@gmail.com</a> ঠিকানায় ইমেইল করুন।</p>
       <div class="contact-box">
         <b>যোগাযোগের মাধ্যম</b><br>
-        Facebook পেজ: <b>আলমুরাজ -AlMuraj</b><br>
-        পেজের ইনবক্সে বার্তা পাঠালেই আমরা উত্তর দেব।
+        📧 ইমেইল: <a href="mailto:almurajfood@gmail.com">almurajfood@gmail.com</a><br>
+        Facebook পেজ: <a href="https://www.facebook.com/profile.php?id=61594543751893" target="_blank" rel="noopener">আলমুরাজ -AlMuraj</a><br>
+        ইমেইল করুন অথবা পেজের ইনবক্সে বার্তা পাঠান — আমরা উত্তর দেব।
       </div>
     </div>
     <form id="enquiryForm">
@@ -298,7 +303,7 @@ footer{background:#041e48;color:#c9d9f5;padding:46px 0 30px}
       <textarea id="fMsg" rows="3" placeholder="কোন পণ্য, কত পরিমাণে নিতে চান লিখুন…"></textarea>
       <button class="btn btn-gold" type="submit">বার্তা তৈরি করুন</button>
       <div class="result" id="result">
-        <b>✅ আপনার বার্তা তৈরি!</b> নিচের লেখাটি কপি করে Facebook পেজ “আলমুরাজ -AlMuraj”-এর ইনবক্সে পাঠিয়ে দিন।
+        <b>✅ আপনার বার্তা তৈরি!</b> নিচের লেখাটি কপি করে <a href="https://www.facebook.com/profile.php?id=61594543751893" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px">Facebook পেজ “আলমুরাজ -AlMuraj”</a>-এর ইনবক্সে পাঠিয়ে দিন, অথবা <a href="mailto:almurajfood@gmail.com" style="color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px">almurajfood@gmail.com</a> ঠিকানায় ইমেইল করুন।
         <pre id="resultText"></pre>
         <button class="btn btn-gold" type="button" id="copyBtn">বার্তা কপি করুন</button>
         <span id="copyMsg" style="font-weight:700;color:var(--green)"></span>
@@ -314,7 +319,7 @@ footer{background:#041e48;color:#c9d9f5;padding:46px 0 30px}
         <img data-img="almuraj-logo.png" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="আলমুরাজ লোগো">
         <span>আলমুরাজ<small>আল মোরাজ ফুড লিমিটেড · সিস্টার কোম্পানি: হাওলাদার হোল্ডিংস লিমিটেড</small></span>
       </div>
-      <div>Facebook পেজ: <b style="color:#fff">আলমুরাজ -AlMuraj</b></div>
+      <div>📧 <a href="mailto:almurajfood@gmail.com">almurajfood@gmail.com</a><br>Facebook পেজ: <a href="https://www.facebook.com/profile.php?id=61594543751893" target="_blank" rel="noopener">আলমুরাজ -AlMuraj</a></div>
     </div>
     <div class="copy">© <span id="year"></span> আল মোরাজ ফুড লিমিটেড। সর্বস্বত্ব সংরক্ষিত।</div>
   </div>
