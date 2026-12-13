@@ -155,6 +155,12 @@ form .btn{width:100%;margin-top:22px}
 .result.show{display:block}
 .result pre{white-space:pre-wrap;font-family:inherit;background:#fff;border:1px solid #dbe7dc;border-radius:12px;padding:14px;margin:10px 0}
 .result .btn{width:auto;margin-top:4px;padding:10px 24px}
+.form-status{display:none;margin-top:16px;border-radius:14px;padding:14px 16px;font-weight:700;line-height:1.6}
+.form-status.show{display:block}
+.form-status.ok{background:#eaf7ee;border:1px solid #9fd3ae;color:#14532d}
+.form-status.err{background:#fdf0ef;border:1px solid #f0b8b3;color:#7c241c}
+.form-status a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+form .btn:disabled{opacity:.65;cursor:wait;transform:none}
 @media(max-width:860px){.enquiry{grid-template-columns:1fr}}
 
 footer{background:#041e48;color:#c9d9f5;padding:46px 0 30px}
@@ -277,7 +283,7 @@ footer{background:#041e48;color:#c9d9f5;padding:46px 0 30px}
   <div class="wrap enquiry">
     <div>
       <h2>ডিলারশিপ ও পাইকারি</h2>
-      <p>আপনার এলাকায় আলমুরাজের পণ্য পৌঁছে দিতে চান? ডিলারশিপ বা পাইকারি ক্রয়ের জন্য নিচের ফর্মটি পূরণ করুন — তৈরি বার্তাটি কপি করে আমাদের <a href="https://www.facebook.com/profile.php?id=61594543751893" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px">Facebook পেজে</a> পাঠিয়ে দিন, অথবা <a href="mailto:almurajfood@gmail.com" style="color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px">almurajfood@gmail.com</a> ঠিকানায় ইমেইল করুন।</p>
+      <p>আপনার এলাকায় আলমুরাজের পণ্য পৌঁছে দিতে চান? ডিলারশিপ বা পাইকারি ক্রয়ের জন্য নিচের ফর্মটি পূরণ করে “তথ্য পাঠান” চাপুন — আপনার তথ্য সরাসরি আমাদের ইমেইলে পৌঁছে যাবে। চাইলে বার্তাটি কপি করে আমাদের <a href="https://www.facebook.com/profile.php?id=61594543751893" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px">Facebook পেজে</a> পাঠিয়ে দিন, অথবা <a href="mailto:almurajfood@gmail.com" style="color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px">almurajfood@gmail.com</a> ঠিকানায় ইমেইল করুন।</p>
       <div class="contact-box">
         <b>যোগাযোগের মাধ্যম</b><br>
         📧 ইমেইল: <a href="mailto:almurajfood@gmail.com">almurajfood@gmail.com</a><br>
@@ -301,9 +307,11 @@ footer{background:#041e48;color:#c9d9f5;padding:46px 0 30px}
       </select>
       <label for="fMsg">বার্তা</label>
       <textarea id="fMsg" rows="3" placeholder="কোন পণ্য, কত পরিমাণে নিতে চান লিখুন…"></textarea>
-      <button class="btn btn-gold" type="submit">বার্তা তৈরি করুন</button>
+      <input id="fHoney" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <button class="btn btn-gold" type="submit" id="submitBtn">তথ্য পাঠান</button>
+      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
       <div class="result" id="result">
-        <b>✅ আপনার বার্তা তৈরি!</b> নিচের লেখাটি কপি করে <a href="https://www.facebook.com/profile.php?id=61594543751893" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px">Facebook পেজ “আলমুরাজ -AlMuraj”</a>-এর ইনবক্সে পাঠিয়ে দিন, অথবা <a href="mailto:almurajfood@gmail.com" style="color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px">almurajfood@gmail.com</a> ঠিকানায় ইমেইল করুন।
+        <b id="resultTitle">বিকল্প উপায়:</b> নিচের লেখাটি কপি করে <a href="https://www.facebook.com/profile.php?id=61594543751893" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px">Facebook পেজ “আলমুরাজ -AlMuraj”</a>-এর ইনবক্সে পাঠিয়ে দিন, অথবা <a href="mailto:almurajfood@gmail.com" style="color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px">almurajfood@gmail.com</a> ঠিকানায় ইমেইল করুন।
         <pre id="resultText"></pre>
         <button class="btn btn-gold" type="button" id="copyBtn">বার্তা কপি করুন</button>
         <span id="copyMsg" style="font-weight:700;color:var(--green)"></span>
@@ -388,21 +396,73 @@ document.getElementById("burger").onclick = () =>
 document.querySelectorAll("#menu a").forEach(a =>
   a.onclick = () => document.getElementById("menu").classList.remove("open"));
 
-document.getElementById("enquiryForm").addEventListener("submit", e => {
+document.getElementById("enquiryForm").addEventListener("submit", async e => {
   e.preventDefault();
   const v = id => document.getElementById(id).value.trim();
+  const statusEl = document.getElementById("formStatus");
+  const btn = document.getElementById("submitBtn");
+  const showStatus = (cls, html) => {
+    statusEl.className = "form-status show " + cls;
+    statusEl.innerHTML = html;
+  };
+  const name = v("fName"), phone = v("fPhone"), area = v("fArea"),
+        type = v("fType"), msg = v("fMsg");
+  if (!name || !/^[+0-9\u09E6-\u09EF][+0-9\u09E6-\u09EF\s-]{5,}$/.test(phone)) {
+    showStatus("err", "অনুগ্রহ করে আপনার নাম ও সঠিক মোবাইল নম্বর দিন।");
+    return;
+  }
   const lines = [
     "আসসালামু আলাইকুম, আমি আলমুরাজের পণ্য সম্পর্কে জানতে চাই।",
-    "নাম: " + v("fName"),
-    "মোবাইল: " + v("fPhone"),
-    v("fArea") ? "এলাকা: " + v("fArea") : "",
-    "আগ্রহের ধরন: " + v("fType"),
-    v("fMsg") ? "বার্তা: " + v("fMsg") : ""
+    "নাম: " + name,
+    "মোবাইল: " + phone,
+    area ? "এলাকা: " + area : "",
+    "আগ্রহের ধরন: " + type,
+    msg ? "বার্তা: " + msg : ""
   ].filter(Boolean);
   document.getElementById("resultText").textContent = lines.join("\n");
-  document.getElementById("result").classList.add("show");
   document.getElementById("copyMsg").textContent = "";
-  document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+  // Honeypot filled = bot; silently drop.
+  if (v("fHoney")) {
+    showStatus("ok", "ধন্যবাদ! আপনার তথ্য পাঠানো হয়েছে। আমরা শীঘ্রই যোগাযোগ করব।");
+    return;
+  }
+  btn.disabled = true;
+  const btnText = btn.textContent;
+  btn.textContent = "পাঠানো হচ্ছে…";
+  statusEl.className = "form-status";
+  statusEl.textContent = "";
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/almurajfood@gmail.com", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({
+        "নাম": name,
+        "ফোন": phone,
+        "এলাকা/জেলা": area || "—",
+        "আগ্রহের ধরন / পণ্য": type,
+        "বার্তা": msg || "—",
+        "_subject": "আলমুরাজ ওয়েবসাইট — ডিলারশিপ/পাইকারি আবেদন",
+        "_template": "table",
+        "_captcha": "false",
+        "_honey": ""
+      })
+    });
+    let data = {};
+    try { data = await res.json(); } catch {}
+    if (!res.ok || String(data.success) !== "true") throw new Error("send failed");
+    showStatus("ok", "✅ ধন্যবাদ! আপনার তথ্য পাঠানো হয়েছে। আমরা শীঘ্রই যোগাযোগ করব।");
+    document.getElementById("result").classList.add("show");
+    e.target.reset();
+  } catch {
+    showStatus("err", "দুঃখিত, তথ্য পাঠানো যায়নি। অনুগ্রহ করে নিচের বার্তাটি কপি করে " +
+      '<a href="https://www.facebook.com/profile.php?id=61594543751893" target="_blank" rel="noopener">Facebook পেজে</a> পাঠান, অথবা সরাসরি ' +
+      '<a href="mailto:almurajfood@gmail.com">almurajfood@gmail.com</a> ঠিকানায় ইমেইল করুন।');
+    document.getElementById("result").classList.add("show");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = btnText;
+    statusEl.scrollIntoView({behavior:"smooth", block:"center"});
+  }
 });
 
 document.getElementById("copyBtn").onclick = async () => {
