@@ -1,1 +1,21 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","cleanUrls":true,"headers":[{"headers":[{"key":"Cache-Control","value":"public, max-age=604800, immutable"}],"source":"/assets/(.*)"}]}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, immutable"
+        }
+      ],
+      "source": "/assets/(.*)"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/og-image.jpg",
+      "destination": "/api/og-image"
+    }
+  ]
+}
