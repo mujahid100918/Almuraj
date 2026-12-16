@@ -105,15 +105,6 @@ a{color:var(--red);font-weight:700}
 .switch input:checked+span{background:var(--green2)}
 .switch input:checked+span::before{transform:translateX(22px)}
 .empty{text-align:center;color:var(--muted);padding:30px 14px;border:1.5px dashed var(--line);border-radius:18px;background:#fbfef7;line-height:1.7}
-/* reviews */
-.review{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0;background:#fbfef7}
-.review .head{display:flex;gap:12px;align-items:center}
-.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--green),#37a35c);color:#fff;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center;flex:none}
-.review h4{font-size:1.08rem}.meta{color:var(--muted);font-size:.92rem}
-.stars{color:var(--gold);font-size:1.15rem;letter-spacing:2px}.stars .off{color:#d8e2cf}
-.review p{margin:8px 0 10px;line-height:1.65}
-.star-pick button{background:none;border:none;font-size:1.9rem;cursor:pointer;color:#d8e2cf;padding:2px}
-.star-pick button.on{color:var(--gold)}
 ol.steps{padding-left:22px;line-height:1.8}
 /* modal / preview */
 .overlay{position:fixed;inset:0;background:rgba(6,40,24,.55);backdrop-filter:blur(4px);z-index:60;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:26px 14px}
@@ -227,7 +218,6 @@ body.locked .app{visibility:hidden}
  <button data-tab="dashboard" class="on"><span class="ic"></span>ড্যাশবোর্ড</button>
  <button data-tab="products"><span class="ic"></span>পণ্য</button>
  <button data-tab="texts"><span class="ic"></span>ওয়েবসাইটের লেখা</button>
- <button data-tab="reviews"><span class="ic"></span>রিভিউ<span class="pill" id="navPending"></span></button>
  <button data-tab="dealer"><span class="ic"></span>ডিলার ও যোগাযোগ</button>
  <button data-tab="publish"><span class="ic"></span>প্রকাশ ও ব্যাকআপ</button>
  <button data-tab="guide"><span class="ic"></span>সাহায্য</button>
@@ -255,8 +245,6 @@ body.locked .app{visibility:hidden}
  <div class="stat"><div class="ic"></div><div class="num" id="day">…</div><div class="label">আজকের ভিজিট (২৪ ঘণ্টা)</div></div>
  <div class="stat"><div class="ic"></div><div class="num" id="week">…</div><div class="label">শেষ ৭ দিনের ভিজিট</div></div>
  <div class="stat"><div class="ic"></div><div class="num" id="month">…</div><div class="label">শেষ ৩০ দিনের ভিজিট</div></div>
- <div class="stat warn"><div class="ic">⏳</div><div class="num" id="pendingCount">…</div><div class="label">অনুমোদন বাকি রিভিউ</div></div>
- <div class="stat gold"><div class="ic"></div><div class="num" id="reviewsCount">…</div><div class="label">প্রকাশিত রিভিউ</div></div>
  <div class="stat"><div class="ic"></div><div class="num" id="productsCount">…</div><div class="label">দেখানো পণ্য</div></div>
  </div>
  <div class="cols">
@@ -272,7 +260,6 @@ body.locked .app{visibility:hidden}
  <div class="quick">
  <button data-goto="products" data-add="1"><span></span>নতুন পণ্য যোগ</button>
  <button data-goto="texts"><span></span>লেখা বদলান</button>
- <button data-goto="reviews"><span></span>রিভিউ অনুমোদন</button>
  <button data-goto="dealer"><span></span>ডিলার তথ্য</button>
  <button id="quickPreview"><span></span>প্রিভিউ দেখুন</button>
  <button data-goto="publish"><span></span>প্রকাশ ও ব্যাকআপ</button>
@@ -326,44 +313,12 @@ body.locked .app{visibility:hidden}
  </div>
  </section>
 
- <!-- ===== Reviews ===== -->
- <section id="tab-reviews" class="hidden">
- <div class="panel">
- <h2>রিভিউ</h2>
- <p class="hint">কাস্টমার রিভিউ দিলেই তা সঙ্গে সঙ্গে ওয়েবসাইটে প্রকাশিত হয় — ইমেইল বা অনুমোদন লাগে না। নিচে সব প্রকাশিত রিভিউ আছে; ভুয়া হলে <b>মুছে ফেলুন</b> চাপলেই ওয়েবসাইট থেকে চলে যাবে। নিজে রিভিউ যোগ করতে চাইলে নিচের ফর্ম ব্যবহার করুন।</p>
- <div id="pendingList"></div>
- <h3>নিজে রিভিউ যোগ করুন</h3>
- 
- <label>JSON পেস্ট করুন (ঐচ্ছিক)</label>
- <textarea id="pasteBox" rows="3" placeholder='{"name":"...","product":"...","rating":5,"comment":"..."}'></textarea>
- <button class="btn small" id="pasteBtn" style="margin-top:10px">পেস্ট করা রিভিউ যোগ করুন</button>
- <div class="row">
- <div><label>কাস্টমারের নাম *</label><input id="mName" placeholder="যেমন: মো. রহিম উদ্দিন"></div>
- <div><label>এলাকা / জেলা</label><input id="mArea" placeholder="যেমন: ঢাকা"></div>
- </div>
- <div class="row">
- <div><label>পণ্য *</label><select id="mProduct"></select></div>
- <div><label>রেটিং *</label><div class="star-pick" id="starPick"></div></div>
- </div>
- <label>রিভিউর লেখা *</label>
- <textarea id="mComment" rows="3" placeholder="কাস্টমার যা লিখেছেন…"></textarea>
- <button class="btn" id="addReviewBtn" style="margin-top:14px">সরাসরি প্রকাশ করুন</button>
- <h3 style="display:none">অনুমোদিত</h3>
- <div id="approvedList"></div>
- </div>
- <div class="panel">
- <h2> প্রকাশিত রিভিউ</h2>
- <p class="hint">গড় রেটিং: <b id="avgRating">—</b> <span class="stars" id="avgStars"></span> · কোনো রিভিউ সরাতে চাইলে মুছে ফেলুন চাপুন — সঙ্গে সঙ্গে ওয়েবসাইট থেকে চলে যাবে।</p>
- <div id="publishedList"></div>
- <a class="btn ghost" href="/#reviews" target="_blank" rel="noopener">ওয়েবসাইটে রিভিউ দেখুন ↗</a>
- </div>
- </section>
 
  <!-- ===== Dealer ===== -->
  <section id="tab-dealer" class="hidden">
  <div class="panel">
  <h2>ডিলার ও যোগাযোগ</h2>
- <p class="hint">ডিলার ফর্ম আপনার ইমেইলে আসে; রিভিউ সরাসরি ওয়েবসাইটে প্রকাশিত হয়। এখানে যোগাযোগের তথ্য বদলালে ওয়েবসাইটের সব জায়গায় বদলে যাবে (প্রকাশের পর)।</p>
+ <p class="hint">ডিলার ফর্ম আপনার ইমেইলে আসে। এখানে যোগাযোগের তথ্য বদলালে ওয়েবসাইটের সব জায়গায় বদলে যাবে (প্রকাশের পর)।</p>
  <div class="row">
  <div><label>যোগাযোগের ইমেইল</label><input data-set="contactEmail" type="email"></div>
  <div><label>Facebook পেজের নাম</label><input data-set="facebookName"></div>
@@ -384,7 +339,7 @@ body.locked .app{visibility:hidden}
  <section id="tab-publish" class="hidden">
  <div class="panel">
  <h2> প্রকাশ করুন</h2>
- <p class="hint">খসড়ার সব বদল (পণ্য, লেখা, যোগাযোগ, অনুমোদিত রিভিউ) একসঙ্গে প্রকাশের নির্দেশনায় যাবে।</p>
+ <p class="hint">খসড়ার সব বদল (পণ্য, লেখা, যোগাযোগ) একসঙ্গে প্রকাশের নির্দেশনায় যাবে।</p>
  <div id="changeSummary" class="empty">লোড হচ্ছে…</div>
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
  <button class="btn red" id="copyPublishBtn"> এখনই ওয়েবসাইটে সেভ করুন</button>
@@ -413,7 +368,6 @@ body.locked .app{visibility:hidden}
  <ol class="steps">
  <li><b>পণ্য:</b> “পণ্য” অংশে নতুন পণ্য যোগ করুন, বদলান, সুইচ দিয়ে লুকান, বা মুছে ফেলুন।</li>
  <li><b>লেখা:</b> “ওয়েবসাইটের লেখা” অংশে শিরোনাম, ট্যাগলাইন, স্লোগান বদলান।</li>
- <li><b>রিভিউ:</b> ইমেইলে আসা রিভিউ “রিভিউ” অংশে যোগ করে ✅ অনুমোদন করুন।</li>
  <li><b>প্রিভিউ:</b> ওপরের প্রিভিউ বোতামে বদলগুলো কেমন দেখাবে দেখে নিন।</li>
  <li><b>প্রকাশ:</b> প্রকাশ করুন → নির্দেশনা কপি → Muse-কে পাঠান। Muse লাইভ করে দেবে।</li>
  </ol>
@@ -480,7 +434,6 @@ body.locked .app{visibility:hidden}
 "use strict";
 var bn=function(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})};
 var esc=function(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-var stars=function(r){r=Math.max(1,Math.min(5,Math.round(r)||0));return "★".repeat(r)+'<span class="off">'+"★".repeat(5-r)+"</span>"};
 var clone=function(o){return JSON.parse(JSON.stringify(o))};
 var $=function(id){return document.getElementById(id)};
 var toastEl=$("toast"),toastTimer;
@@ -491,14 +444,12 @@ function save(key,v){try{localStorage.setItem(key,JSON.stringify(v))}catch(e){to
 /* ---------- state ---------- */
 var live=null; /* site-data.json from server */
 var draft=load("almuraj-admin-draft-v2",null);
-var pending=load("almuraj-pending-reviews",[]);
-var approved=load("almuraj-approved-reviews",[]);
-var published=[], publishedRemoved=load("almuraj-published-removed",[]);
+try{["almuraj-pending-reviews","almuraj-approved-reviews","almuraj-published-removed"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
 var visitors={total:null,day:null,week:null,month:null};
 
 function isDirty(){
  if(!live||!draft) return false;
- return JSON.stringify(draft)!==JSON.stringify(live)||approved.length>0||publishedRemoved.length>0;
+ return JSON.stringify(draft)!==JSON.stringify(live);
 }
 var saveTimer=null,saving=false;
 function persist(){ if(draft) save("almuraj-admin-draft-v2",draft); renderStatus(); renderSummary(); clearTimeout(saveTimer); saveTimer=setTimeout(saveNow,700); }
@@ -507,12 +458,11 @@ function saveNow(){
  var u=sessionStorage.getItem("almuraj_admin_u"),pw=sessionStorage.getItem("almuraj_admin_p");
  if(!u||!pw){toast("আবার লগ আউট করে লগইন করুন — তাহলেই সেভ সরাসরি ওয়েবসাইটে যাবে।");return;}
  saving=true; $("draftText").textContent="সেভ হচ্ছে…";
- var payload=clone(draft); payload.reviews=visiblePublished().concat(approved); payload._baseReviewIds=published.map(function(r){return r.id}).filter(Boolean);
+ var payload=clone(draft); delete payload.reviews;
  fetch("/api/data",{method:"POST",headers:{"Content-Type":"application/json","x-admin-user":u,"x-admin-pass":pw},body:JSON.stringify(payload)})
  .then(function(r){if(!r.ok)throw 0;return r.json()})
- .then(function(resp){live=clone(draft);approved=[];published=(resp&&resp.reviews)?resp.reviews:payload.reviews;publishedRemoved=[];
-  save("almuraj-approved-reviews",approved);save("almuraj-published-removed",publishedRemoved);
-  saving=false;renderStatus();renderSummary();renderReviews();toast("সেভ হয়েছে — ওয়েবসাইটে এখনই দেখা যাবে।");})
+ .then(function(resp){live=clone(draft);
+  saving=false;renderStatus();renderSummary();toast("সেভ হয়েছে — ওয়েবসাইটে এখনই দেখা যাবে।");})
  .catch(function(){saving=false;renderStatus();toast("সেভ হয়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।");});
 }
 function renderStatus(){
@@ -536,8 +486,6 @@ function changeList(){
  Object.keys(lm).forEach(function(id){ if(!dm[id]) out.push("পণ্য মুছে ফেলা: "+lm[id].name) });
  var lo=(live.products||[]).map(function(p){return p.id}).join(","),dn=(draft.products||[]).map(function(p){return p.id}).join(",");
  if(lo!==dn&&out.length===0) out.push("পণ্যের ক্রম বদল");
- if(approved.length) out.push("অনুমোদিত রিভিউ প্রকাশ: "+bn(approved.length)+"টি");
- if(publishedRemoved.length) out.push("প্রকাশিত রিভিউ সরানো: "+bn(publishedRemoved.length)+"টি");
  return out;
 }
 function renderSummary(){
@@ -553,7 +501,6 @@ function renderSummary(){
 var TITLES={dashboard:["ড্যাশবোর্ড","আসসালামু আলাইকুম! আপনার ওয়েবসাইটের সব খবর এক নজরে।"],
 products:["পণ্যসমূহ","যোগ, বদল, লুকানো, মুছে ফেলা — সব আপনার হাতে।"],
 texts:["ওয়েবসাইটের লেখা","শিরোনাম, ট্যাগলাইন, স্লোগান — সব বদলান এখান থেকে।"],
-reviews:["রিভিউ","রিভিউ দিলেই সঙ্গে সঙ্গে ওয়েবসাইটে প্রকাশিত হয়। ভুয়া রিভিউ এখান থেকে মুছে ফেলুন।"],
 dealer:["ডিলার ও যোগাযোগ","ইমেইল, Facebook পেজ আর ডিলার অংশের লেখা।"],
 publish:["প্রকাশ ও ব্যাকআপ","খসড়া প্রকাশ করুন, ব্যাকআপ নামান বা ফিরিয়ে আনুন।"],
 guide:["সাহায্য","কীভাবে সব কাজ করবেন, সহজ করে।"]};
@@ -649,14 +596,14 @@ function renderProducts(){
  }).join("");
  $("productList").innerHTML=html||'<div class="empty">কোনো পণ্য পাওয়া যায়নি।</div>';
  document.querySelectorAll("[data-vis]").forEach(function(el){el.onchange=function(){
- draft.products[+el.dataset.vis].visible=el.checked;persist();renderProducts();fillReviewProducts();
+ draft.products[+el.dataset.vis].visible=el.checked;persist();renderProducts();
  toast(el.checked?" পণ্যটা ওয়েবসাইটে দেখা যাবে (প্রকাশের পর)।":" পণ্যটা লুকানো হলো (প্রকাশের পর)।");
  }});
  document.querySelectorAll("[data-edit]").forEach(function(b){b.onclick=function(){openEditor(+b.dataset.edit)}});
  document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
  var p=draft.products[+b.dataset.del];
  if(!confirm("“"+p.name+"” পণ্যটা মুছে ফেলবেন? প্রকাশের পর ওয়েবসাইট থেকেও চলে যাবে।"))return;
- draft.products.splice(+b.dataset.del,1);persist();renderProducts();fillReviewProducts();
+ draft.products.splice(+b.dataset.del,1);persist();renderProducts();
  toast(" পণ্য মুছে ফেলা হয়েছে (খসড়ায়)।");
  }});
  document.querySelectorAll("[data-up]").forEach(function(b){b.onclick=function(){move(+b.dataset.up,-1)}});
@@ -709,82 +656,12 @@ $("eSave").onclick=function(){
  imgKey:editImg?"":(old.imgKey||"")};
  if(editImg)p.img=editImg;
  if(editIdx>=0)draft.products[editIdx]=p;else draft.products.push(p);
- persist();renderProducts();fillReviewProducts();
+ persist();renderProducts();
  $("editorOverlay").classList.remove("show");
  toast(" খসড়ায় জমা হয়েছে। প্রিভিউ দেখে প্রকাশ করুন।");
 };
 document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function(){$(b.dataset.close).classList.remove("show")}});
 document.querySelectorAll(".overlay").forEach(function(o){o.addEventListener("click",function(e){if(e.target===o)o.classList.remove("show")})});
-
-/* ---------- reviews ---------- */
-function keyOf(r){return [r.name,r.product,r.rating,r.comment].join("|")}
-function visiblePublished(){return published.filter(function(r){return publishedRemoved.indexOf(keyOf(r))<0})}
-function reviewCard(r,badge,actions){
- return '<article class="review"><div class="head"><div class="avatar">'+esc((r.name||"?").trim().charAt(0))+'</div><div>'+
- "<h4>"+esc(r.name)+(r.area?", "+esc(r.area):"")+"</h4>"+
- '<div class="meta">আলমুরাজ '+esc(r.product)+(r.date?" · "+esc(r.date):"")+'</div></div>'+
- '<span class="badge '+badge[0]+'" style="margin-left:auto">'+badge[1]+"</span></div>"+
- '<div class="stars">'+stars(r.rating)+"</div><p>"+esc(r.comment)+"</p>"+(actions||"")+"</article>";
-}
-function renderReviews(){
- var pub=visiblePublished();
- if($("pendingCount"))$("pendingCount").textContent=bn(0);
- $("reviewsCount").textContent=bn(pub.length);
- var pill=$("navPending");if(pill)pill.style.display="none";
- $("pendingList").innerHTML="";
- $("approvedList").innerHTML="";
- $("publishedList").innerHTML=pub.length?pub.map(function(r){
- return reviewCard(r,["ok","প্রকাশিত"],'<button class="btn small red" data-remove-pub="'+esc(keyOf(r))+'">মুছে ফেলুন</button>');
- }).join(""):'<div class="empty">এখনো কোনো রিভিউ প্রকাশিত হয়নি। কাস্টমার রিভিউ দিলেই এখানে ও ওয়েবসাইটে দেখা যাবে।</div>';
- if(pub.length){
- var avg=pub.reduce(function(x,r){return x+(+r.rating||0)},0)/pub.length;
- $("avgRating").textContent=bn(avg.toFixed(1))+" / "+bn(5);
- $("avgStars").innerHTML=stars(avg);
- }else{$("avgRating").textContent="—";$("avgStars").innerHTML=""}
- document.querySelectorAll("[data-remove-pub]").forEach(function(b){b.onclick=function(){
- if(!confirm("এই রিভিউটা ওয়েবসাইট থেকে মুছে ফেলবেন?"))return;
- publishedRemoved.push(b.dataset.removePub);save("almuraj-published-removed",publishedRemoved);
- renderReviews();renderStatus();renderSummary();saveNow();
- }});
-}
-function fillReviewProducts(){
- var sel=$("mProduct"),cur=sel.value;
- var names=(draft?draft.products:[]).filter(function(p){return p.visible!==false}).map(function(p){return p.name});
- if(!names.length)names=["চাল","বিস্কুট","চানাচুর"];
- sel.innerHTML=names.map(function(n){return '<option value="'+esc(n)+'">আলমুরাজ '+esc(n)+"</option>"}).join("");
- if(cur)sel.value=cur;
-}
-var rating=0,pick=$("starPick");
-[1,2,3,4,5].forEach(function(n){
- var b=document.createElement("button");b.type="button";b.textContent="★";b.setAttribute("aria-label",bn(n)+" স্টার");
- b.onclick=function(){rating=n;pick.querySelectorAll("button").forEach(function(x,i){x.classList.toggle("on",i<n)})};
- pick.appendChild(b);
-});
-function addPending(r){
- if(!r.name||!r.comment||!r.rating){toast("নাম, রেটিং আর রিভিউর লেখা লাগবে।");return false}
- r.product=(r.product||"").replace(/^আলমুরাজ\s*/,"");
- r.rating=Math.max(1,Math.min(5,Math.round(+r.rating)||0));
- r.date=r.date||new Date().toISOString().slice(0,10);
- r.id="r"+Date.now().toString(36);published.unshift(r);renderReviews();saveNow();
- toast("রিভিউ প্রকাশ করা হচ্ছে…");
- return true;
-}
-$("addReviewBtn").onclick=function(){
- if(addPending({name:$("mName").value.trim(),area:$("mArea").value.trim(),
- product:$("mProduct").value,rating:rating,comment:$("mComment").value.trim()})){
- $("mName").value="";$("mArea").value="";$("mComment").value="";rating=0;
- pick.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
- }
-};
-$("pasteBtn").onclick=function(){
- var m=$("pasteBox").value.match(/\{[\s\S]*\}/);
- if(!m){toast("JSON পাওয়া যায়নি — ইমেইলের কপি-পেস্ট লাইনটা বসান।");return}
- try{
- var r=JSON.parse(m[0]);
- if(addPending({name:r.name||"",area:r.area||"",product:r.product||"",rating:r.rating,comment:r.comment||"",date:r.date||""}))
- $("pasteBox").value="";
- }catch(e){toast("JSON ঠিকমতো পড়া যায়নি — আবার কপি করে বসান।")}
-};
 
 /* ---------- preview ---------- */
 function openPreview(){
@@ -809,7 +686,7 @@ $("quickPreview").onclick=openPreview;
 
 /* ---------- publish / export / import ---------- */
 function publishPayload(){
- return {siteData:draft,reviews:{reviews:visiblePublished().concat(approved)}};
+ return {siteData:draft};
 }
 function copyText(text,okMsg){
  function done(){toast(okMsg)}
@@ -825,7 +702,7 @@ function copyText(text,okMsg){
 function copyPublish(){
  if(!draft){toast("লোড হচ্ছে, এক মুহূর্ত…");return}
  if(!isDirty()){toast("কোনো বদল নেই — প্রকাশের কিছু নেই।");return}
- var text="Muse, আলমুরাজ ওয়েবসাইটের এই বদলগুলো প্রকাশ করো। site-data.json-এ siteData আর reviews.json-এ reviews বসিয়ে GitHub-এ পুশ করে লাইভ যাচাই করো:\n"+
+ var text="Muse, আলমুরাজ ওয়েবসাইটের এই বদলগুলো প্রকাশ করো। site-data.json-এ siteData বসিয়ে GitHub-এ পুশ করে লাইভ যাচাই করো:\n"+
  JSON.stringify(publishPayload(),null,2);
  copyText(text," কপি হয়েছে! এখন Muse-কে পাঠিয়ে দিন।");
 }
@@ -842,12 +719,7 @@ $("exportBtn").onclick=function(){
 function applyImport(obj){
  var data=obj.siteData||obj;
  if(!data||!data.settings||!Array.isArray(data.products)){toast("ব্যাকআপ ফাইল ঠিক নেই।");return}
- draft=clone(data);persist();fillSettings();renderProducts();fillReviewProducts();
- if(obj.reviews&&Array.isArray(obj.reviews.reviews)){
- approved=obj.reviews.reviews.filter(function(r){
- return !published.some(function(p){return keyOf(p)===keyOf(r)})});
- save("almuraj-approved-reviews",approved);renderReviews();
- }
+ draft=clone(data);persist();fillSettings();renderProducts();
  toast(" ব্যাকআপ খসড়ায় বসানো হয়েছে। প্রিভিউ দেখে প্রকাশ করুন।");
 }
 $("importBtn").onclick=function(){
@@ -861,23 +733,22 @@ $("importFile").addEventListener("change",function(){
 });
 $("resetDraftBtn").onclick=function(){
  if(!confirm("খসড়ার সব বদল ফেলে লাইভ ওয়েবসাইটের অবস্থায় ফিরবেন?"))return;
- draft=clone(live);approved=[];publishedRemoved=[];
- save("almuraj-approved-reviews",approved);save("almuraj-published-removed",publishedRemoved);
- persist();fillSettings();renderProducts();fillReviewProducts();renderReviews();
+ draft=clone(live);
+ persist();fillSettings();renderProducts();renderReviews();
  toast("↩ খসড়া লাইভের সঙ্গে মিলিয়ে দেওয়া হয়েছে।");
 };
 
 /* ---------- load ---------- */
-renderReviews();drawChart();
+drawChart();
 fetch("/api/data",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(d){return d&&d.products?d:fetch("/site-data.json",{cache:"no-cache"}).then(function(r){return r.json()})}).then(function(d){
- live=d; if(Array.isArray(d.reviews)){published=d.reviews;renderReviews();}
- if(!draft||!draft.settings||!Array.isArray(draft.products)) draft=clone(d);
- persist();fillSettings();renderProducts();fillReviewProducts();
+ live=clone(d); delete live.reviews;
+ if(!draft||!draft.settings||!Array.isArray(draft.products)) draft=clone(d); delete draft.reviews;
+ persist();fillSettings();renderProducts();
 }).catch(function(){
  toast("⚠ লাইভ তথ্য লোড হয়নি — ইন্টারনেট দেখে আবার খুলুন।");
  $("draftText").textContent="লোড হয়নি";
 });
 })();
 </script>
-<div class="bottomnav" id="bottomNav"><button data-tab="dashboard"><span></span>ড্যাশবোর্ড</button><button data-tab="products"><span></span>পণ্য</button><button data-tab="reviews"><span></span>রিভিউ</button><button data-tab="publish"><span></span>প্রকাশ</button></div></body>
+<div class="bottomnav" id="bottomNav"><button data-tab="dashboard"><span></span>ড্যাশবোর্ড</button><button data-tab="products"><span></span>পণ্য</button><button data-tab="publish"><span></span>প্রকাশ</button></div></body>
 </html>

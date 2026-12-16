@@ -205,37 +205,6 @@ footer a{color:#fff;font-weight:700;text-decoration:underline;text-underline-off
 footer a:hover{color:#ffd9a8}
 .copy{border-top:1px solid rgba(255,255,255,.16);margin-top:30px;padding-top:18px;text-align:center;font-size:.92rem;color:#a8c493}
 
-/* reviews — option 1: summary, star bars, list, write form */
-#reviews{background:linear-gradient(180deg,var(--bg2),var(--bg))}
-.reviews-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:start}
-.review-summary{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:30px}
-.review-summary .avg-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.review-summary .avg{font-family:"Noto Serif Bengali",serif;font-size:3.4rem;font-weight:900;color:var(--deep);line-height:1}
-.stars{color:#f39c12;letter-spacing:3px;font-size:1.5rem;line-height:1}
-.stars .off{color:#d8e2cc}
-.review-summary .count{color:var(--muted);font-weight:600}
-.review-filter{margin:20px 0 6px}
-.review-filter label{font-weight:700;color:var(--deep);display:block;margin-bottom:6px}
-.review-filter select{width:100%;padding:11px 14px;border:2px solid var(--line);border-radius:14px;font-family:inherit;font-size:1rem;background:#fbfdf7;color:var(--ink)}
-.star-bars{margin-top:18px;display:grid;gap:9px}
-.star-bar{display:grid;grid-template-columns:44px 1fr 52px;align-items:center;gap:12px;font-weight:700;color:var(--deep2)}
-.star-bar .track{height:14px;border-radius:999px;background:#e6efdb;overflow:hidden}
-.star-bar .fill{height:100%;border-radius:999px;background:#f39c12;min-width:0;transition:width .4s}
-.star-bar .pct{text-align:right;color:var(--muted)}
-.review-list{margin-top:24px;display:grid;gap:16px}
-.review-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:flex;gap:15px}
-.review-card .avatar{flex:0 0 52px;height:52px;border-radius:50%;background:var(--circle);color:var(--deep2);display:grid;place-items:center;font-weight:800;font-size:1.25rem}
-.review-card h3{font-size:1.08rem;font-weight:800}
-.review-card .meta{color:var(--muted);font-size:.9rem;font-weight:600}
-.review-card .stars{font-size:1.05rem;letter-spacing:2px}
-.review-card p{color:#3d4c36;margin-top:4px}
-.review-empty{text-align:center;color:var(--muted);background:#f2f8ec;border:1.5px dashed var(--leaf);border-radius:20px;padding:30px 20px;font-weight:700}
-.review-note{color:var(--muted);font-size:.94rem;margin-top:14px}
-.star-input{display:flex;gap:6px;margin:4px 0 2px}
-.star-input button{background:none;border:0;cursor:pointer;font-size:2.2rem;line-height:1;color:#d8e2cc;padding:2px;transition:transform .1s,color .1s}
-.star-input button:hover{transform:scale(1.15)}
-.star-input button.on{color:#f39c12}
-@media(max-width:900px){.reviews-grid{grid-template-columns:1fr}}
 </style>
 
 <style id="organic-override">
@@ -245,7 +214,7 @@ header{background:rgba(246,241,229,.96)!important}
 h1,h2{letter-spacing:-.4px;font-weight:800}
 section{padding-top:64px;padding-bottom:56px}
 section:nth-of-type(even){padding-top:48px;padding-bottom:72px}
-.card,.product-card,.review-card,.feature,.stat,[class*=card]{border-radius:6px 18px 8px 20px!important;box-shadow:0 2px 10px rgba(60,50,30,.07)!important;border:1px solid var(--line)}
+.card,.product-card,.feature,.stat,[class*=card]{border-radius:6px 18px 8px 20px!important;box-shadow:0 2px 10px rgba(60,50,30,.07)!important;border:1px solid var(--line)}
 .card:nth-child(even),.product-card:nth-child(even){border-radius:18px 6px 20px 8px!important;transform:rotate(.25deg)}
 .card:nth-child(odd),.product-card:nth-child(odd){transform:rotate(-.2deg)}
 button,.btn,a[class*=btn]{border-radius:999px 999px 999px 12px!important;box-shadow:none!important;font-weight:600}
@@ -269,7 +238,6 @@ footer{background:#1c3a24!important}
  <a href="#about">আমাদের কথা</a>
  <a href="#quality">মান ও বিশ্বাস</a>
  <a href="#coming-soon">শীঘ্রই আসছে</a>
- <a href="#reviews">রিভিউ</a>
  <a href="#dealer">আগ্রহ নিবন্ধন</a>
  </nav>
  </div>
@@ -380,50 +348,6 @@ footer{background:#1c3a24!important}
 </section>
 
 
-<section id="reviews">
- <div class="wrap">
- <div class="sec-head">
- <div class="kicker">কাস্টমার রিভিউ</div>
- <h2>আপনাদের মতামতই আমাদের শক্তি</h2>
- <p>আলমুরাজের পণ্য শীঘ্রই আসছে ইনশাআল্লাহ। পণ্য হাতে পেলে আপনার অভিজ্ঞতা এখানে জানান — রিভিউ দিলেই সঙ্গে সঙ্গে ওয়েবসাইটে প্রকাশিত হবে।</p>
- <div class="leaf-rule"></div>
- </div>
- <div class="reviews-grid">
- <div class="review-summary">
- <div class="avg-row">
- <div class="avg" id="reviewAvg">—</div>
- <div>
- <div class="stars" id="reviewAvgStars" aria-hidden="true">★★★★★</div>
- <div class="count" id="reviewCount">এখনো কোনো রিভিউ নেই</div>
- </div>
- </div>
- <div class="review-filter">
- <label for="reviewFilter">পণ্য অনুযায়ী রিভিউ দেখুন</label>
- <select id="reviewFilter"><option value="">সব পণ্য</option></select>
- </div>
- <div class="star-bars" id="starBars"></div>
- <div class="review-list" id="reviewList"></div>
- </div>
- <form id="reviewForm">
- <h3 class="serif" style="font-size:1.5rem;font-weight:800">রিভিউ লিখুন</h3>
- <label for="rName">আপনার নাম *</label>
- <input id="rName" required placeholder="যেমন: মো. রহিম উদ্দিন">
- <label for="rArea">এলাকা / জেলা (ঐচ্ছিক)</label>
- <input id="rArea" placeholder="যেমন: ঢাকা">
- <label for="rProduct">পণ্য *</label>
- <select id="rProduct" required></select>
- <label>আপনার রেটিং *</label>
- <div class="star-input" id="starInput" role="radiogroup" aria-label="রেটিং"></div>
- <label for="rComment">আপনার মতামত *</label>
- <textarea id="rComment" rows="4" required placeholder="পণ্যের মান, স্বাদ, প্যাকেট — আপনার অভিজ্ঞতা লিখুন…"></textarea>
- <input id="rHoney" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
- <button class="btn btn-red" type="submit" id="reviewBtn">রিভিউ পাঠান</button>
- <div class="form-status" id="reviewStatus" role="status" aria-live="polite"></div>
- <p class="review-note">রিভিউ দিলেই তা সঙ্গে সঙ্গে ওয়েবসাইটে প্রকাশিত হবে।</p>
- </form>
- </div>
- </div>
-</section>
 
 <section id="dealer">
  <div class="wrap enquiry">
@@ -656,112 +580,7 @@ document.getElementById("copyBtn").onclick = async () => {
 };
 
 
-/* ===== Customer reviews (option 1) =====
- Approved reviews live in reviews.json next to this page.
- New reviews are emailed via FormSubmit for admin approval;
- Muse adds approved ones to reviews.json and republishes. */
-const bnNum = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
 const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const starRow = r => "★".repeat(r) + '<span class="off">' + "★".repeat(5 - r) + "</span>";
-let approvedReviews = [];
-let reviewRating = 0;
-
-const rProduct = document.getElementById("rProduct");
-const reviewFilter = document.getElementById("reviewFilter");
-function buildProductOptions(){
- const curF=reviewFilter.value, curP=rProduct.value;
- rProduct.innerHTML=""; reviewFilter.innerHTML='<option value="">সব পণ্য</option>';
- PRODUCTS.filter(p=>p.visible!==false).forEach(p => {
- rProduct.insertAdjacentHTML("beforeend", `<option value="${esc(p.name)}">আলমুরাজ ${esc(p.name)}</option>`);
- reviewFilter.insertAdjacentHTML("beforeend", `<option value="${esc(p.name)}">আলমুরাজ ${esc(p.name)}</option>`);
- });
- if(curF) reviewFilter.value=curF; if(curP) rProduct.value=curP;
-}
-buildProductOptions();
-
-function renderReviews(){
- const sel = reviewFilter.value;
- const list = approvedReviews.filter(r => !sel || r.product === sel);
- const avgEl = document.getElementById("reviewAvg");
- const countEl = document.getElementById("reviewCount");
- const barsEl = document.getElementById("starBars");
- const listEl = document.getElementById("reviewList");
- if (!list.length) {
- avgEl.textContent = "—";
- document.getElementById("reviewAvgStars").innerHTML = '<span class="off">★★★★★</span>';
- countEl.textContent = "এখনো কোনো রিভিউ নেই";
- barsEl.innerHTML = [5,4,3,2,1].map(n =>
- `<div class="star-bar"><span>${bnNum(n)} ★</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="pct">${bnNum(0)}%</span></div>`).join("");
- listEl.innerHTML = '<div class="review-empty">এখনো কোনো রিভিউ নেই, প্রথম রিভিউ দিন।</div>';
- return;
- }
- const avg = list.reduce((a, r) => a + r.rating, 0) / list.length;
- avgEl.textContent = bnNum(avg.toFixed(1));
- document.getElementById("reviewAvgStars").innerHTML = starRow(Math.round(avg));
- countEl.textContent = bnNum(list.length) + "টি রিভিউ থেকে গড় রেটিং";
- barsEl.innerHTML = [5,4,3,2,1].map(n => {
- const pct = Math.round(list.filter(r => r.rating === n).length / list.length * 100);
- return `<div class="star-bar"><span>${bnNum(n)} ★</span><div class="track"><div class="fill" style="width:${pct}%"></div></div><span class="pct">${bnNum(pct)}%</span></div>`;
- }).join("");
- listEl.innerHTML = list.map(r => `
- <article class="review-card">
- <div class="avatar">${esc((r.name || "?").trim().charAt(0))}</div>
- <div>
- <h3>${esc(r.name)}${r.area ? ", " + esc(r.area) : ""}</h3>
- <div class="meta">আলমুরাজ ${esc(r.product)}${r.date ? " · " + esc(r.date) : ""}</div>
- <div class="stars">${starRow(Math.max(1, Math.min(5, r.rating)))}</div>
- <p>${esc(r.comment)}</p>
- </div>
- </article>`).join("");
-}
-reviewFilter.addEventListener("change", renderReviews);
-renderReviews();
-
-const starInput = document.getElementById("starInput");
-[1,2,3,4,5].forEach(n => {
- const b = document.createElement("button");
- b.type = "button"; b.textContent = "★";
- b.setAttribute("aria-label", bnNum(n) + " স্টার");
- b.onclick = () => {
- reviewRating = n;
- starInput.querySelectorAll("button").forEach((x, i) => x.classList.toggle("on", i < n));
- };
- starInput.appendChild(b);
-});
-
-const reviewStartedAt = Date.now();
-document.getElementById("reviewForm").addEventListener("submit", async e => {
- e.preventDefault();
- const v = id => document.getElementById(id).value.trim();
- const statusEl = document.getElementById("reviewStatus");
- const btn = document.getElementById("reviewBtn");
- const show = (cls, html) => { statusEl.className = "form-status show " + cls; statusEl.innerHTML = html; };
- const name = v("rName"), area = v("rArea"), product = v("rProduct"), comment = v("rComment");
- if (!name || !comment) { show("err", "অনুগ্রহ করে আপনার নাম ও মতামত লিখুন।"); return; }
- if (!reviewRating) { show("err", "অনুগ্রহ করে স্টারে চাপ দিয়ে রেটিং দিন।"); return; }
- btn.disabled = true;
- const btnText = btn.textContent;
- btn.innerHTML = '<span class="spinner"></span>পাঠানো হচ্ছে…';
- show("sending", '<span class="spinner"></span>আপনার রিভিউ প্রকাশ করা হচ্ছে, এক মুহূর্ত অপেক্ষা করুন…');
- try {
- const res = await fetch("/api/review", { method: "POST", headers: {"Content-Type": "application/json"},
- body: JSON.stringify({name, area, product, rating: reviewRating, comment, _honey: v("rHoney"), elapsed: Date.now() - reviewStartedAt}) });
- const data = await res.json().catch(() => ({}));
- if (!res.ok) throw new Error(data.error || "failed");
- if (data.review) { approvedReviews.unshift(data.review); renderReviews(); }
- show("ok", '<span class="success-check">✓</span>ধন্যবাদ! আপনার রিভিউ প্রকাশিত হয়েছে — ওপরে দেখতে পাবেন।');
- e.target.reset();
- reviewRating = 0;
- starInput.querySelectorAll("button").forEach(x => x.classList.remove("on"));
- } catch (err) {
- show("err", "দুঃখিত, রিভিউ দেওয়া যায়নি। " + esc(err.message || "আবার চেষ্টা করুন।"));
- } finally {
- btn.disabled = false;
- btn.textContent = btnText;
- statusEl.scrollIntoView({behavior: "smooth", block: "center"});
- }
-});
-
 
 /* ===== Site data (edited from admin panel, published by Muse) ===== */
 fetch("/api/data",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>d&&d.products?d:fetch("site-data.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null)).then(d=>{
@@ -774,9 +593,8 @@ fetch("/api/data",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null
  if(st.siteTitle) document.title=st.siteTitle;
  if(st.contactEmail) document.querySelectorAll("[data-contact-email]").forEach(a=>{a.href="mailto:"+st.contactEmail;a.textContent=st.contactEmail;});
  if(st.facebookUrl) document.querySelectorAll("[data-contact-facebook]").forEach(a=>{a.href=st.facebookUrl;if(st.facebookName)a.textContent=st.facebookName;});
- if(Array.isArray(d.reviews)){approvedReviews=d.reviews;renderReviews();}
  if(Array.isArray(d.products)&&d.products.length){
- PRODUCTS=d.products; buildChips(); render(); buildProductOptions(); renderReviews();
+ PRODUCTS=d.products; buildChips(); render();
  }
 }).catch(()=>{});
 document.getElementById("year").textContent = new Date().getFullYear();

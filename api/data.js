@@ -7,7 +7,7 @@ module.exports = async (req, res) => {
     if (req.method === 'GET') {
       const r = await fetch(BLOB);
       if (!r.ok) return res.status(502).json({ error: 'store' });
-      const d = await r.json(); delete d._meta;
+      const d = await r.json(); delete d._meta; delete d.reviews;
       return res.status(200).json(d);
     }
     if (req.method === 'POST') {
@@ -18,16 +18,10 @@ module.exports = async (req, res) => {
       if (!body || !body.settings || !Array.isArray(body.products)) return res.status(400).json({ error: 'bad data' });
       const cur = await (await fetch(BLOB)).json().catch(() => ({}));
       body._meta = cur._meta || {};
-      // Keep reviews that arrived after admin loaded (not in admin's base list, not removed by admin)
-      const baseIds = new Set(body._baseReviewIds || []);
-      const mine = Array.isArray(body.reviews) ? body.reviews : [];
-      const mineIds = new Set(mine.map(x => x.id).filter(Boolean));
-      const fresh = (cur.reviews || []).filter(x => x.id && !baseIds.has(x.id) && !mineIds.has(x.id));
-      body.reviews = fresh.concat(mine);
-      delete body._baseReviewIds;
+      delete body.reviews;
       const r = await fetch(BLOB, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       if (!r.ok) return res.status(502).json({ error: 'store' });
-      return res.status(200).json({ ok: true, reviews: body.reviews });
+      return res.status(200).json({ ok: true });
     }
     return res.status(405).json({ error: 'method' });
   } catch (e) { return res.status(500).json({ error: 'server' }); }
