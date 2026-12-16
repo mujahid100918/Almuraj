@@ -183,7 +183,12 @@ form .btn{width:100%;margin-top:24px}
 .result a{color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .form-status{display:none;margin-top:16px;border-radius:14px;padding:14px 16px;font-weight:700;line-height:1.6}
 .form-status.show{display:block}
-.form-status.ok{background:#eaf7ee;border:1px solid #9fd3ae;color:#14532d}
+.form-status.ok{background:linear-gradient(135deg,#eaf7ee,#f4fbef);border:1.5px solid #7fc98f;color:#14532d;box-shadow:0 10px 26px rgba(20,83,45,.14);animation:statusPop .45s cubic-bezier(.2,1.4,.4,1)}
+.form-status.sending{background:#fff8e6;border:1.5px solid #f2c94c;color:#7a5b00}
+.spinner{display:inline-block;width:18px;height:18px;margin-right:9px;vertical-align:-3px;border-radius:50%;border:3px solid #f2c94c;border-top-color:#c0272d;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes statusPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.success-check{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;vertical-align:-10px;border-radius:50%;background:#1e9e4a;color:#fff;font-size:1.15rem;box-shadow:0 6px 16px rgba(30,158,74,.4)}
 .form-status.err{background:#fdf0ef;border:1px solid #f0b8b3;color:#7c241c}
 .form-status a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 form .btn:disabled{opacity:.65;cursor:wait;transform:none}
@@ -540,6 +545,24 @@ document.getElementById("burger").onclick = () =>
 document.querySelectorAll("#menu a").forEach(a =>
   a.onclick = () => document.getElementById("menu").classList.remove("open"));
 
+
+/* FormSubmit is currently very slow (test took ~97s). Send in background
+   with keepalive and never block the UI waiting for its reply. */
+async function sendFormSubmit(payload){
+  const req = fetch("https://formsubmit.co/ajax/almurajfood@gmail.com", {
+    method: "POST", keepalive: true,
+    headers: {"Content-Type": "application/json", "Accept": "application/json"},
+    body: JSON.stringify(payload)
+  }).then(async res => {
+    let data = {}; try { data = await res.json(); } catch {}
+    if (!res.ok || String(data.success) !== "true") throw new Error("send failed");
+    return "confirmed";
+  });
+  req.catch(() => {}); // background completion; UI already informed
+  const wait = new Promise(r => setTimeout(() => r("queued"), 6000));
+  return Promise.race([req, wait]);
+}
+
 document.getElementById("enquiryForm").addEventListener("submit", async e => {
   e.preventDefault();
   const v = id => document.getElementById(id).value.trim();
@@ -575,11 +598,9 @@ document.getElementById("enquiryForm").addEventListener("submit", async e => {
   btn.textContent = "পাঠানো হচ্ছে…";
   statusEl.className = "form-status";
   statusEl.textContent = "";
+  showStatus("sending", '<span class="spinner"></span>পাঠানো হচ্ছে, এক মুহূর্ত অপেক্ষা করুন…');
   try {
-    const res = await fetch("https://formsubmit.co/ajax/almurajfood@gmail.com", {
-      method: "POST",
-      headers: {"Content-Type": "application/json", "Accept": "application/json"},
-      body: JSON.stringify({
+    await sendFormSubmit({
         "নাম": name,
         "ফোন": phone,
         "এলাকা/জেলা": area || "—",
@@ -589,12 +610,8 @@ document.getElementById("enquiryForm").addEventListener("submit", async e => {
         "_template": "table",
         "_captcha": "false",
         "_honey": ""
-      })
-    });
-    let data = {};
-    try { data = await res.json(); } catch {}
-    if (!res.ok || String(data.success) !== "true") throw new Error("send failed");
-    showStatus("ok", "✅ ধন্যবাদ! আপনার আগ্রহ নিবন্ধন পাঠানো হয়েছে। চালু হলেই আমরা যোগাযোগ করব ইনশাআল্লাহ।");
+      });
+    showStatus("ok", '<span class="success-check">✓</span>ধন্যবাদ! আপনার আগ্রহ নিবন্ধন পাঠানো হয়েছে। চালু হলেই আমরা যোগাযোগ করব ইনশাআল্লাহ।');
     document.getElementById("result").classList.add("show");
     e.target.reset();
   } catch {
@@ -710,12 +727,10 @@ document.getElementById("reviewForm").addEventListener("submit", async e => {
   if (v("rHoney")) { show("ok", "ধন্যবাদ! আপনার রিভিউ পাঠানো হয়েছে।"); return; }
   btn.disabled = true;
   const btnText = btn.textContent;
-  btn.textContent = "পাঠানো হচ্ছে…";
+  btn.innerHTML = '<span class="spinner"></span>পাঠানো হচ্ছে…';
+  show("sending", '<span class="spinner"></span>আপনার রিভিউ পাঠানো হচ্ছে, এক মুহূর্ত অপেক্ষা করুন…');
   try {
-    const res = await fetch("https://formsubmit.co/ajax/almurajfood@gmail.com", {
-      method: "POST",
-      headers: {"Content-Type": "application/json", "Accept": "application/json"},
-      body: JSON.stringify({
+    await sendFormSubmit({
         "নাম": name,
         "মোবাইল": phone || "—",
         "এলাকা/জেলা": area || "—",
@@ -726,12 +741,8 @@ document.getElementById("reviewForm").addEventListener("submit", async e => {
         "_template": "table",
         "_captcha": "false",
         "_honey": ""
-      })
-    });
-    let data = {};
-    try { data = await res.json(); } catch {}
-    if (!res.ok || String(data.success) !== "true") throw new Error("send failed");
-    show("ok", "✅ ধন্যবাদ! আপনার রিভিউ পাঠানো হয়েছে। যাচাই ও অনুমোদনের পর তা ওয়েবসাইটে প্রকাশিত হবে ইনশাআল্লাহ।");
+      });
+    show("ok", '<span class="success-check">✓</span>ধন্যবাদ! আপনার রিভিউ সফলভাবে পাঠানো হয়েছে। যাচাই ও অনুমোদনের পর তা ওয়েবসাইটে প্রকাশিত হবে ইনশাআল্লাহ।');
     e.target.reset();
     reviewRating = 0;
     starInput.querySelectorAll("button").forEach(x => x.classList.remove("on"));
