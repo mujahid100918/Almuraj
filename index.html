@@ -783,7 +783,7 @@ document.getElementById("reviewForm").addEventListener("submit", async e => {
 
 
 /* ===== Site data (edited from admin panel, published by Muse) ===== */
-fetch("site-data.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{
+fetch("/api/data",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>d&&d.products?d:fetch("site-data.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null)).then(d=>{
  if(!d) return;
  const st=d.settings||{};
  document.querySelectorAll("[data-setting]").forEach(el=>{
@@ -793,6 +793,7 @@ fetch("site-data.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{
  if(st.siteTitle) document.title=st.siteTitle;
  if(st.contactEmail) document.querySelectorAll("[data-contact-email]").forEach(a=>{a.href="mailto:"+st.contactEmail;a.textContent=st.contactEmail;});
  if(st.facebookUrl) document.querySelectorAll("[data-contact-facebook]").forEach(a=>{a.href=st.facebookUrl;if(st.facebookName)a.textContent=st.facebookName;});
+ if(Array.isArray(d.reviews)){approvedReviews=d.reviews;renderReviews();}
  if(Array.isArray(d.products)&&d.products.length){
  PRODUCTS=d.products; buildChips(); render(); buildProductOptions(); renderReviews();
  }

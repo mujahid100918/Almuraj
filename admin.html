@@ -208,7 +208,7 @@ body.locked .app{visibility:hidden}
    var u=document.getElementById("lgUser").value.trim(),p=document.getElementById("lgPass").value;
    var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(S+":"+u+":"+p));
    var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-   if(hex===H){sessionStorage.setItem("almuraj_admin_ok","1");document.body.classList.remove("locked");document.getElementById("loginGate").remove();}
+   if(hex===H){sessionStorage.setItem("almuraj_admin_ok","1");sessionStorage.setItem("almuraj_admin_u",u);sessionStorage.setItem("almuraj_admin_p",p);document.body.classList.remove("locked");document.getElementById("loginGate").remove();}
    else document.getElementById("loginErr").textContent="ইউজারনেম বা পাসওয়ার্ড ঠিক নেই।";
   });
   var foot=document.querySelector(".side-foot");
@@ -388,7 +388,7 @@ body.locked .app{visibility:hidden}
  <p class="hint">খসড়ার সব বদল (পণ্য, লেখা, যোগাযোগ, অনুমোদিত রিভিউ) একসঙ্গে প্রকাশের নির্দেশনায় যাবে।</p>
  <div id="changeSummary" class="empty">লোড হচ্ছে…</div>
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
- <button class="btn red" id="copyPublishBtn"> প্রকাশের নির্দেশনা কপি করুন</button>
+ <button class="btn red" id="copyPublishBtn"> এখনই ওয়েবসাইটে সেভ করুন</button>
  <button class="btn ghost" id="previewBtn2"> প্রিভিউ দেখুন</button>
  <button class="btn ghost" id="resetDraftBtn">↩ খসড়া ফেলে লাইভে ফিরুন</button>
  </div>
@@ -469,7 +469,7 @@ body.locked .app{visibility:hidden}
  <p class="small" style="margin-bottom:16px">এটি খসড়ার প্রিভিউ। লাইভ ওয়েবসাইট এখনো আগের মতোই আছে।</p>
  <div id="previewBody"></div>
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
- <button class="btn red" id="previewPublishBtn"> প্রকাশের নির্দেশনা কপি করুন</button>
+ <button class="btn red" id="previewPublishBtn"> এখনই ওয়েবসাইটে সেভ করুন</button>
  <button class="btn ghost" data-close="previewOverlay">বন্ধ করুন</button>
  </div>
  </div>
@@ -501,11 +501,25 @@ function isDirty(){
  if(!live||!draft) return false;
  return JSON.stringify(draft)!==JSON.stringify(live)||approved.length>0||publishedRemoved.length>0;
 }
-function persist(){ if(draft) save("almuraj-admin-draft-v2",draft); renderStatus(); renderSummary(); }
+var saveTimer=null,saving=false;
+function persist(){ if(draft) save("almuraj-admin-draft-v2",draft); renderStatus(); renderSummary(); clearTimeout(saveTimer); saveTimer=setTimeout(saveNow,700); }
+function saveNow(){
+ if(!draft||saving) return;
+ var u=sessionStorage.getItem("almuraj_admin_u"),pw=sessionStorage.getItem("almuraj_admin_p");
+ if(!u||!pw){toast("আবার লগ আউট করে লগইন করুন — তাহলেই সেভ সরাসরি ওয়েবসাইটে যাবে।");return;}
+ saving=true; $("draftText").textContent="সেভ হচ্ছে…";
+ var payload=clone(draft); payload.reviews=visiblePublished().concat(approved);
+ fetch("/api/data",{method:"POST",headers:{"Content-Type":"application/json","x-admin-user":u,"x-admin-pass":pw},body:JSON.stringify(payload)})
+ .then(function(r){if(!r.ok)throw 0;return r.json()})
+ .then(function(){live=clone(draft);approved=[];published=payload.reviews;publishedRemoved=[];
+  save("almuraj-approved-reviews",approved);save("almuraj-published-removed",publishedRemoved);
+  saving=false;renderStatus();renderSummary();renderReviews();toast("সেভ হয়েছে — ওয়েবসাইটে এখনই দেখা যাবে।");})
+ .catch(function(){saving=false;renderStatus();toast("সেভ হয়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।");});
+}
 function renderStatus(){
  var el=$("draftStatus"),t=$("draftText");
  if(!live){t.textContent="লোড হচ্ছে…";return}
- if(isDirty()){el.classList.add("dirty");t.textContent=" খসড়ায় বদল আছে — প্রকাশ বাকি"}
+ if(isDirty()){el.classList.add("dirty");t.textContent=" বদল সেভ হচ্ছে…"}
  else{el.classList.remove("dirty");t.textContent="✅ লাইভের সঙ্গে মিল আছে"}
 }
 function changeList(){
@@ -839,9 +853,9 @@ function copyPublish(){
  JSON.stringify(publishPayload(),null,2);
  copyText(text," কপি হয়েছে! এখন Muse-কে পাঠিয়ে দিন।");
 }
-$("copyPublishBtn").onclick=copyPublish;
-$("publishTopBtn").onclick=function(){goto("publish")};
-$("previewPublishBtn").onclick=copyPublish;
+$("copyPublishBtn").onclick=saveNow;
+$("publishTopBtn").onclick=saveNow;
+$("previewPublishBtn").onclick=saveNow;
 $("exportBtn").onclick=function(){
  var blob=new Blob([JSON.stringify(publishPayload(),null,2)],{type:"application/json"});
  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
@@ -879,8 +893,8 @@ $("resetDraftBtn").onclick=function(){
 
 /* ---------- load ---------- */
 renderReviews();drawChart();
-fetch("/site-data.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
- live=d;
+fetch("/api/data",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(d){return d&&d.products?d:fetch("/site-data.json",{cache:"no-cache"}).then(function(r){return r.json()})}).then(function(d){
+ live=d; if(Array.isArray(d.reviews)){published=d.reviews;renderReviews();}
  if(!draft||!draft.settings||!Array.isArray(draft.products)) draft=clone(d);
  persist();fillSettings();renderProducts();fillReviewProducts();
 }).catch(function(){
