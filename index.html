@@ -737,6 +737,7 @@ document.getElementById("reviewForm").addEventListener("submit", async e => {
         "পণ্য": "আলমুরাজ " + product,
         "রেটিং": reviewRating + " / 5 স্টার",
         "রিভিউ": comment,
+        "কপি-পেস্ট JSON": JSON.stringify({name:name, area:area, product:product, rating:reviewRating, comment:comment, date:new Date().toISOString().slice(0,10)}),
         "_subject": "আলমুরাজ ওয়েবসাইট — নতুন কাস্টমার রিভিউ (অনুমোদন বাকি)",
         "_template": "table",
         "_captcha": "false",

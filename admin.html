@@ -4,24 +4,60 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>আলমুরাজ — অ্যাডমিন</title>
+<title>আলমুরাজ — অ্যাডমিন প্যানেল</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri",sans-serif;background:#eef6e6;color:#17351f}
-header{background:#0b3d24;color:#fff;padding:22px 18px;text-align:center}
-header img{width:150px;max-width:55vw;object-fit:contain}
-h1{font-family:"Noto Serif Bengali",serif;margin:8px 0 2px;font-size:1.7rem}
-main{max-width:900px;margin:0 auto;padding:20px 16px 44px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
-.card{background:#fff;border:1px solid #d7e6c8;border-radius:20px;padding:20px;text-align:center;box-shadow:0 8px 24px rgba(20,70,35,.08)}
-.card .num{font-size:2.2rem;font-weight:800;color:#0b6b35;line-height:1.1}
-.card .label{color:#5a6d5e;font-weight:700;margin-top:6px}
-.box{background:#fff;border:1px solid #d7e6c8;border-radius:20px;padding:20px 22px;margin:16px 0;line-height:1.75}
-.box h2{font-family:"Noto Serif Bengali",serif;margin:0 0 8px;color:#0b3d24}
-a{color:#b4232a;font-weight:700}
-.btn{display:inline-block;background:#0b6b35;color:#fff!important;text-decoration:none;padding:11px 20px;border-radius:999px;margin:6px 6px 0 0}
-.btn.red{background:#c0272d}.small{color:#5a6d5e;font-size:.94rem}
+*{box-sizing:border-box}
+:root{--green:#0b6b35;--deep:#07351e;--red:#c0272d;--bg:#eef6e6;--card:#fff;--line:#d7e6c8;--muted:#5a6d5e;--gold:#e9a13b}
+body{margin:0;font-family:"Hind Siliguri",sans-serif;background:linear-gradient(180deg,#e6f3d8,var(--bg) 320px);color:#17351f}
+header{background:radial-gradient(900px 300px at 80% -60px,rgba(233,161,59,.35),transparent),linear-gradient(135deg,#0b3d24,#0b6b35);color:#fff;padding:26px 18px 22px;text-align:center}
+header img{width:170px;max-width:60vw;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(0,0,0,.25))}
+h1{font-family:"Noto Serif Bengali",serif;margin:10px 0 2px;font-size:1.9rem}
+header p{margin:0;opacity:.92}
+.slogan{margin-top:8px;display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:4px 16px;border-radius:999px;font-weight:700;letter-spacing:.4px}
+main{max-width:980px;margin:0 auto;padding:20px 16px 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:6px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 14px;text-align:center;box-shadow:0 8px 24px rgba(20,70,35,.08)}
+.card .icon{font-size:1.5rem}
+.card .num{font-size:2.1rem;font-weight:800;color:var(--green);line-height:1.15}
+.card .label{color:var(--muted);font-weight:700;font-size:.95rem}
+.card.warn .num{color:var(--red)}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+nav.tabs button{font-family:inherit;font-weight:700;font-size:1rem;border:1.5px solid var(--green);background:#fff;color:var(--green);padding:9px 18px;border-radius:999px;cursor:pointer}
+nav.tabs button.on{background:var(--green);color:#fff}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 8px 24px rgba(20,70,35,.06);line-height:1.75}
+.box h2{font-family:"Noto Serif Bengali",serif;margin:0 0 6px;color:#0b3d24;font-size:1.45rem}
+.box h3{margin:18px 0 6px;color:#0b3d24}
+a{color:var(--red);font-weight:700}
+.btn{display:inline-block;background:var(--green);color:#fff!important;text-decoration:none;border:none;font-family:inherit;font-weight:700;font-size:1rem;padding:11px 20px;border-radius:999px;margin:6px 6px 0 0;cursor:pointer}
+.btn.red{background:var(--red)} .btn.ghost{background:#fff;color:var(--green)!important;border:1.5px solid var(--green)}
+.btn.small{padding:8px 16px;font-size:.95rem}
+.small{color:var(--muted);font-size:.95rem}
+.review{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0;background:#fbfef7}
+.review .head{display:flex;gap:12px;align-items:center}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--green),#37a35c);color:#fff;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center;flex:none}
+.review h4{margin:0;font-size:1.08rem}
+.meta{color:var(--muted);font-size:.92rem}
+.stars{color:var(--gold);font-size:1.15rem;letter-spacing:2px}
+.stars .off{color:#d8e2cf}
+.review p{margin:8px 0 4px}
+.badge{display:inline-block;padding:2px 12px;border-radius:999px;font-size:.85rem;font-weight:700}
+.badge.pending{background:#fff3d6;color:#8a5a00;border:1px solid #f0d48a}
+.badge.ok{background:#e2f4e4;color:var(--green);border:1px solid #a9d8b2}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;border:1.5px dashed var(--line);border-radius:18px;background:#fbfef7}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;font-family:inherit;font-size:1rem;padding:11px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:#17351f}
+textarea{resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.star-pick button{background:none;border:none;font-size:1.9rem;cursor:pointer;color:#d8e2cf;padding:2px}
+.star-pick button.on{color:var(--gold)}
+ol.steps{padding-left:22px} ol.steps li{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--deep);color:#fff;padding:13px 24px;border-radius:999px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:.35s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.hidden{display:none}
+code{background:#eef6e6;padding:2px 8px;border-radius:8px;font-family:inherit}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -29,54 +65,249 @@ a{color:#b4232a;font-weight:700}
 <body>
 <header>
   <img src="/assets/almuraj-logo.png" alt="আলমুরাজ">
-  <h1>আলমুরাজ অ্যাডমিন</h1>
-  <div>ওয়েবসাইটের ভিজিটর ও গুরুত্বপূর্ণ লিংক এক জায়গায়</div>
+  <h1>আলমুরাজ অ্যাডমিন প্যানেল</h1>
+  <p>ভিজিটর, রিভিউ অনুমোদন আর ডিলার — সব এক জায়গায়</p>
+  <div class="slogan">Your Truest Partner</div>
 </header>
 <main>
   <div class="grid">
-    <div class="card"><div class="num" id="total">…</div><div class="label">👀 মোট ভিজিটর</div></div>
-    <div class="card"><div class="num" id="day">…</div><div class="label">আজকের ভিজিট (শেষ ২৪ ঘণ্টা)</div></div>
-    <div class="card"><div class="num" id="week">…</div><div class="label">শেষ ৭ দিনের ভিজিট</div></div>
-    <div class="card"><div class="num" id="month">…</div><div class="label">শেষ ৩০ দিনের ভিজিট</div></div>
-    <div class="card"><div class="num" id="reviews">…</div><div class="label">⭐ প্রকাশিত রিভিউ</div></div>
+    <div class="card"><div class="icon">👀</div><div class="num" id="total">…</div><div class="label">মোট ভিজিটর</div></div>
+    <div class="card"><div class="icon">📅</div><div class="num" id="day">…</div><div class="label">আজকের ভিজিট (২৪ ঘণ্টা)</div></div>
+    <div class="card"><div class="icon">🗓️</div><div class="num" id="week">…</div><div class="label">শেষ ৭ দিন</div></div>
+    <div class="card"><div class="icon">📆</div><div class="num" id="month">…</div><div class="label">শেষ ৩০ দিন</div></div>
+    <div class="card warn"><div class="icon">⏳</div><div class="num" id="pendingCount">…</div><div class="label">অনুমোদন বাকি রিভিউ</div></div>
+    <div class="card"><div class="icon">⭐</div><div class="num" id="reviews">…</div><div class="label">প্রকাশিত রিভিউ</div></div>
   </div>
 
-  <div class="box">
-    <h2>কীভাবে দেখবেন?</h2>
-    <p>এই পেজটা বুকমার্ক করে রাখুন: <a href="https://almurajfood.vercel.app/admin">almurajfood.vercel.app/admin</a><br>
-    এখানেই মোট ভিজিটর, আজকের, ৭ দিনের ও ৩০ দিনের ভিজিট দেখা যাবে। সংখ্যা আজ থেকে গণনা শুরু হয়েছে — আগের ভিজিটর এতে যোগ হবে না।</p>
-    <a class="btn" href="/">ওয়েবসাইট খুলুন</a>
-    <a class="btn red" href="/#reviews">রিভিউ অংশ দেখুন</a>
-  </div>
+  <nav class="tabs">
+    <button data-tab="pending" class="on">⏳ রিভিউ অনুমোদন</button>
+    <button data-tab="published">⭐ প্রকাশিত রিভিউ</button>
+    <button data-tab="dealer">🤝 ডিলার</button>
+    <button data-tab="guide">❓ কীভাবে ব্যবহার করবো</button>
+  </nav>
 
-  <div class="box">
-    <h2>রিভিউ ও ডিলার ফর্ম কোথায় আসে?</h2>
-    <p>কাস্টমার রিভিউ দিলে বা ডিলার ফর্ম পূরণ করলে তা সরাসরি এই ইমেইলে আসে:<br>
+  <!-- Pending approvals -->
+  <section class="box" id="tab-pending">
+    <h2>রিভিউ অনুমোদন</h2>
+    <p>কাস্টমার রিভিউ দিলে তা প্রথমে আপনার ইমেইলে আসে: 📧 <a href="mailto:almurajfood@gmail.com">almurajfood@gmail.com</a><br>
+    ইমেইলের রিভিউটা নিচে যোগ করুন, তারপর <b>✅ অনুমোদন</b> বা <b>❌ বাদ দিন</b> চাপুন।</p>
+
+    <div id="pendingList"></div>
+
+    <h3>➕ ইমেইল থেকে রিভিউ যোগ করুন</h3>
+    <p class="small">সহজ উপায়: ইমেইলে <b>“কপি-পেস্ট JSON”</b> লাইনের লেখাটা কপি করে নিচের বাক্সে বসিয়ে “যোগ করুন” চাপুন। অথবা নিজে লিখে যোগ করুন।</p>
+    <label for="pasteBox">JSON পেস্ট করুন (ঐচ্ছিক)</label>
+    <textarea id="pasteBox" rows="3" placeholder='{"name":"...","product":"...","rating":5,"comment":"..."}'></textarea>
+    <button class="btn small" id="pasteBtn">পেস্ট করা রিভিউ যোগ করুন</button>
+
+    <div class="row">
+      <div><label for="mName">কাস্টমারের নাম *</label><input id="mName" placeholder="যেমন: মো. রহিম উদ্দিন"></div>
+      <div><label for="mArea">এলাকা / জেলা</label><input id="mArea" placeholder="যেমন: ঢাকা"></div>
+    </div>
+    <div class="row">
+      <div><label for="mProduct">পণ্য *</label><select id="mProduct"></select></div>
+      <div><label>রেটিং *</label><div class="star-pick" id="starPick"></div></div>
+    </div>
+    <label for="mComment">রিভিউর লেখা *</label>
+    <textarea id="mComment" rows="3" placeholder="কাস্টমার যা লিখেছেন…"></textarea>
+    <button class="btn" id="addBtn">অপেক্ষমাণ তালিকায় যোগ করুন</button>
+
+    <h3>✅ অনুমোদিত (প্রকাশের অপেক্ষায়)</h3>
+    <div id="approvedList"></div>
+    <p class="small">সত্যি কথা: এটি স্ট্যাটিক ওয়েবসাইট, তাই শুধু বোতাম চাপলেই রিভিউ নিজে নিজে ওয়েবসাইটে উঠবে না — নিরাপত্তার জন্য পাসওয়ার্ড/টোকেন ওয়েবসাইটে রাখা হয়নি। অনুমোদনের পর নিচের বোতামে <b>নির্দেশনা কপি</b> করে Muse-কে পাঠালেই Muse প্রকাশ করে দেবে।</p>
+    <button class="btn red" id="copyBtn">📋 প্রকাশের নির্দেশনা কপি করুন</button>
+    <button class="btn ghost" id="downloadBtn">⬇️ reviews.json ডাউনলোড</button>
+  </section>
+
+  <!-- Published -->
+  <section class="box hidden" id="tab-published">
+    <h2>প্রকাশিত রিভিউ</h2>
+    <p>গড় রেটিং: <b id="avgRating">—</b> <span class="stars" id="avgStars"></span></p>
+    <div id="publishedList"></div>
+    <a class="btn" href="/#reviews">ওয়েবসাইটে রিভিউ দেখুন</a>
+  </section>
+
+  <!-- Dealer -->
+  <section class="box hidden" id="tab-dealer">
+    <h2>ডিলার ও পাইকারি আগ্রহ</h2>
+    <p>ডিলার ফর্ম পূরণ করলে তথ্য সরাসরি আপনার ইমেইলে আসে:<br>
     📧 <a href="mailto:almurajfood@gmail.com">almurajfood@gmail.com</a></p>
-    <p>রিভিউ পছন্দ হলে Muse-কে বলুন “এই রিভিউটা প্রকাশ করো” — তাহলেই তা ওয়েবসাইটে উঠবে।</p>
-    <a class="btn" href="https://www.facebook.com/profile.php?id=61594543751893" target="_blank" rel="noopener">Facebook পেজ</a>
-  </div>
+    <p>আলমুরাজ এখনো “শীঘ্রই আসছে ইনশাআল্লাহ” অবস্থায় আছে — আগ্রহীদের তালিকা ইমেইলেই জমা হচ্ছে, চালু হলে যোগাযোগ করা যাবে।</p>
+    <a class="btn" href="/#dealer">ডিলার ফর্ম দেখুন</a>
+    <a class="btn red" href="https://www.facebook.com/profile.php?id=61594543751893" target="_blank" rel="noopener">Facebook পেজ</a>
+  </section>
 
-  <div class="box">
-    <h2>খেয়াল রাখুন</h2>
-    <p class="small">এই অ্যাডমিন পেজে কোনো পাসওয়ার্ড নেই, তবে এখানে শুধু ভিজিটরের সংখ্যা আর লিংক আছে — কারো ব্যক্তিগত তথ্য নেই। লিংকটা শুধু নিজের কাছে রাখলেই ভালো। বিস্তারিত অ্যানালিটিক্স (কোন দেশ/শহর থেকে ভিজিটর) চাইলে Vercel ড্যাশবোর্ডে Analytics চালু করতে হবে — সেটা পরে চাইলে করে দেওয়া যাবে।</p>
-  </div>
+  <!-- Guide -->
+  <section class="box hidden" id="tab-guide">
+    <h2>কীভাবে রিভিউ অনুমোদন করবেন?</h2>
+    <ol class="steps">
+      <li>কাস্টমার ওয়েবসাইটে রিভিউ দিলে আপনার ইমেইলে (<b>almurajfood@gmail.com</b>) খবর আসবে।</li>
+      <li>এই অ্যাডমিন পেজ খুলুন: <code>almurajfood.vercel.app/admin</code> — বুকমার্ক করে রাখুন।</li>
+      <li>ইমেইলের <b>কপি-পেস্ট JSON</b> লাইনটা কপি করে “রিভিউ অনুমোদন” অংশে বসান, অথবা নিজে লিখে যোগ করুন।</li>
+      <li>রিভিউ ভালো হলে <b>✅ অনুমোদন</b>, খারাপ/ভুয়া হলে <b>❌ বাদ দিন</b> চাপুন।</li>
+      <li>শেষে <b>📋 প্রকাশের নির্দেশনা কপি করুন</b> চেপে Muse-কে পাঠান — Muse ওয়েবসাইটে প্রকাশ করে দেবে।</li>
+    </ol>
+    <p class="small">খেয়াল রাখুন: এই পেজে পাসওয়ার্ড নেই, তবে এখানে শুধু সংখ্যা আর রিভিউর লেখা আছে, কারো মোবাইল নম্বর নেই। লিংকটা নিজের কাছে রাখলেই ভালো। ভিজিটর গণনা যেদিন চালু হয়েছে সেদিন থেকে — আগের ভিজিটর যোগ হবে না।</p>
+    <a class="btn" href="/">ওয়েবসাইট খুলুন</a>
+  </section>
 </main>
+<div class="toast" id="toast"></div>
 <script>
 (function(){
-  var base="https://counterapi.com/api/almurajfood.vercel.app/view/home";
-  function set(id,url){
-    fetch(url).then(function(r){return r.json()}).then(function(d){
-      document.getElementById(id).textContent=(typeof d.value!=="undefined"?Number(d.value).toLocaleString("bn-BD"):"—");
-    }).catch(function(){document.getElementById(id).textContent="—"});
+"use strict";
+var PRODUCTS=["চাল","সুজি","আটা","ময়দা","বেসন","বিস্কুট","চানাচুর","ঝালমুড়ি","নাড়ু","হালিম মিক্স","জুস","ভ্যানিলা দুধ","চকলেট দুধ"];
+var bn=function(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})};
+var esc=function(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var stars=function(r){r=Math.max(1,Math.min(5,Math.round(r)||0));return "★".repeat(r)+'<span class="off">'+"★".repeat(5-r)+"</span>"};
+var toastEl=document.getElementById("toast"),toastTimer;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show")},3400)}
+
+/* tabs */
+document.querySelectorAll("nav.tabs button").forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll("nav.tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+    ["pending","published","dealer","guide"].forEach(function(t){
+      document.getElementById("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab);
+    });
+  };
+});
+
+/* visitors */
+var base="https://counterapi.com/api/almurajfood.vercel.app/view/home";
+function setCount(id,url){
+  fetch(url).then(function(r){return r.json()}).then(function(d){
+    document.getElementById(id).textContent=(typeof d.value!=="undefined"?bn(Number(d.value).toLocaleString("en-US")):"—");
+  }).catch(function(){document.getElementById(id).textContent="—"});
+}
+setCount("total",base+"?readOnly=true");
+setCount("day",base+"?readOnly=true&timeline=24h");
+setCount("week",base+"?readOnly=true&timeline=7d");
+setCount("month",base+"?readOnly=true&timeline=30d");
+
+/* state: pending/approved kept on this device + pending-reviews.json from site */
+function load(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return[]}}
+function save(key,v){try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}}
+var pending=load("almuraj-pending-reviews");
+var approved=load("almuraj-approved-reviews");
+var published=[];
+
+function keyOf(r){return [r.name,r.product,r.rating,r.comment].join("|")}
+function card(r,badge,actions){
+  return '<article class="review"><div class="head"><div class="avatar">'+esc((r.name||"?").trim().charAt(0))+'</div><div>'+
+    "<h4>"+esc(r.name)+(r.area?", "+esc(r.area):"")+"</h4>"+
+    '<div class="meta">আলমুরাজ '+esc(r.product)+(r.date?" · "+esc(r.date):"")+'</div></div>'+
+    '<span class="badge '+badge[0]+'" style="margin-left:auto">'+badge[1]+"</span></div>"+
+    '<div class="stars">'+stars(r.rating)+"</div><p>"+esc(r.comment)+"</p>"+(actions||"")+"</article>";
+}
+function render(){
+  document.getElementById("pendingCount").textContent=bn(pending.length);
+  document.getElementById("reviews").textContent=bn(published.length);
+  document.getElementById("pendingList").innerHTML=pending.length?pending.map(function(r,i){
+    return card(r,["pending","⏳ অনুমোদন বাকি"],
+      '<button class="btn small" data-approve="'+i+'">✅ অনুমোদন করুন</button>'+
+      '<button class="btn small red" data-reject="'+i+'">❌ বাদ দিন</button>');
+  }).join(""):'<div class="empty">এখন কোনো রিভিউ অনুমোদনের অপেক্ষায় নেই।<br>নতুন রিভিউ এলে ইমেইল থেকে নিচে যোগ করুন।</div>';
+  document.getElementById("approvedList").innerHTML=approved.length?approved.map(function(r,i){
+    return card(r,["ok","✅ অনুমোদিত"],
+      '<button class="btn small ghost" data-unapprove="'+i+'">↩️ ফিরিয়ে নিন</button>');
+  }).join(""):'<div class="empty">এখনো কোনো রিভিউ অনুমোদন করেননি।</div>';
+  document.getElementById("publishedList").innerHTML=published.length?published.map(function(r){
+    return card(r,["ok","⭐ প্রকাশিত"],"");
+  }).join(""):'<div class="empty">এখনো কোনো রিভিউ প্রকাশিত হয়নি।</div>';
+  if(published.length){
+    var avg=published.reduce(function(a,r){return a+(+r.rating||0)},0)/published.length;
+    document.getElementById("avgRating").textContent=bn(avg.toFixed(1))+" / "+bn(5);
+    document.getElementById("avgStars").innerHTML=stars(avg);
   }
-  set("total",base+"?readOnly=true");
-  set("day",base+"?readOnly=true&timeline=24h");
-  set("week",base+"?readOnly=true&timeline=7d");
-  set("month",base+"?readOnly=true&timeline=30d");
-  fetch("/reviews.json").then(function(r){return r.json()}).then(function(d){
-    document.getElementById("reviews").textContent=Number((d.reviews||[]).length).toLocaleString("bn-BD");
-  }).catch(function(){document.getElementById("reviews").textContent="—"});
+  document.querySelectorAll("[data-approve]").forEach(function(b){b.onclick=function(){
+    var r=pending.splice(+b.dataset.approve,1)[0];approved.push(r);
+    save("almuraj-pending-reviews",pending);save("almuraj-approved-reviews",approved);render();
+    toast("✅ অনুমোদন হয়েছে! এখন নির্দেশনা কপি করে Muse-কে পাঠান।");
+  }});
+  document.querySelectorAll("[data-reject]").forEach(function(b){b.onclick=function(){
+    if(!confirm("এই রিভিউটা বাদ দেবেন?"))return;
+    pending.splice(+b.dataset.reject,1);save("almuraj-pending-reviews",pending);render();
+    toast("❌ রিভিউ বাদ দেওয়া হয়েছে।");
+  }});
+  document.querySelectorAll("[data-unapprove]").forEach(function(b){b.onclick=function(){
+    var r=approved.splice(+b.dataset.unapprove,1)[0];pending.push(r);
+    save("almuraj-pending-reviews",pending);save("almuraj-approved-reviews",approved);render();
+  }});
+}
+render();
+
+fetch("/reviews.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
+  published=Array.isArray(d.reviews)?d.reviews:[];render();
+}).catch(function(){});
+fetch("/pending-reviews.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
+  var seen={};pending.concat(approved).forEach(function(r){seen[keyOf(r)]=1});
+  (Array.isArray(d.pending)?d.pending:[]).forEach(function(r){
+    if(r&&r.name&&r.comment&&!seen[keyOf(r)])pending.push(r);
+  });
+  save("almuraj-pending-reviews",pending);render();
+}).catch(function(){});
+
+/* add review */
+var sel=document.getElementById("mProduct");
+PRODUCTS.forEach(function(p){sel.insertAdjacentHTML("beforeend",'<option value="'+esc(p)+'">আলমুরাজ '+esc(p)+"</option>")});
+var rating=0,pick=document.getElementById("starPick");
+[1,2,3,4,5].forEach(function(n){
+  var b=document.createElement("button");b.type="button";b.textContent="★";b.setAttribute("aria-label",bn(n)+" স্টার");
+  b.onclick=function(){rating=n;pick.querySelectorAll("button").forEach(function(x,i){x.classList.toggle("on",i<n)})};
+  pick.appendChild(b);
+});
+function addPending(r){
+  if(!r.name||!r.comment||!r.rating){toast("নাম, রেটিং আর রিভিউর লেখা লাগবে।");return false}
+  r.product=PRODUCTS.indexOf(r.product)>=0?r.product:(r.product||"").replace(/^আলমুরাজ\s*/,"");
+  r.rating=Math.max(1,Math.min(5,Math.round(+r.rating)||0));
+  r.date=r.date||new Date().toISOString().slice(0,10);
+  pending.push(r);save("almuraj-pending-reviews",pending);render();
+  toast("➕ রিভিউ অপেক্ষমাণ তালিকায় যোগ হয়েছে।");
+  return true;
+}
+document.getElementById("addBtn").onclick=function(){
+  if(addPending({name:document.getElementById("mName").value.trim(),
+    area:document.getElementById("mArea").value.trim(),
+    product:sel.value,rating:rating,
+    comment:document.getElementById("mComment").value.trim()})){
+    document.getElementById("mName").value="";document.getElementById("mArea").value="";
+    document.getElementById("mComment").value="";rating=0;
+    pick.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
+  }
+};
+document.getElementById("pasteBtn").onclick=function(){
+  var t=document.getElementById("pasteBox").value.trim();
+  var m=t.match(/\{[\s\S]*\}/);
+  if(!m){toast("JSON পাওয়া যায়নি — ইমেইলের কপি-পেস্ট লাইনটা বসান।");return}
+  try{
+    var r=JSON.parse(m[0]);
+    if(addPending({name:r.name||"",area:r.area||"",product:r.product||"",rating:r.rating,comment:r.comment||"",date:r.date||""}))
+      document.getElementById("pasteBox").value="";
+  }catch(e){toast("JSON ঠিকমতো পড়া যায়নি — আবার কপি করে বসান।")}
+};
+
+/* publish instruction / download */
+function merged(){return {reviews:published.concat(approved)}}
+document.getElementById("copyBtn").onclick=function(){
+  if(!approved.length){toast("আগে কোনো রিভিউ অনুমোদন করুন।");return}
+  var text="Muse, এই অনুমোদিত রিভিউগুলো আলমুরাজ ওয়েবসাইটে প্রকাশ করো (reviews.json-এ যোগ করে):\n"+
+    JSON.stringify(merged(),null,2);
+  function done(){toast("📋 কপি হয়েছে! এখন Muse-কে পাঠিয়ে দিন।")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallback()});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done()}catch(e){toast("কপি হয়নি — reviews.json ডাউনলোড করে পাঠান।")}
+    ta.remove();
+  }
+};
+document.getElementById("downloadBtn").onclick=function(){
+  var blob=new Blob([JSON.stringify(merged(),null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="reviews.json";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast("⬇️ reviews.json ডাউনলোড হয়েছে — Muse-কে পাঠিয়ে দিন।");
+};
 })();
 </script>
 </body>
