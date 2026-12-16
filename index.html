@@ -461,7 +461,7 @@ footer a:hover{color:#ffd9a8}
       </div>
       <div>📧 <a href="mailto:almurajfood@gmail.com">almurajfood@gmail.com</a><br>Facebook পেজ: <a href="https://www.facebook.com/profile.php?id=61594543751893" target="_blank" rel="noopener">আলমুরাজ -AlMuraj</a></div>
     </div>
-    <div class="copy">© <span id="year"></span> আলমুরাজ ফুড লিমিটেড। সর্বস্বত্ব সংরক্ষিত।</div>
+    <div class="copy">© <span id="year"></span> আলমুরাজ ফুড লিমিটেড। সর্বস্বত্ব সংরক্ষিত।<br><span id="visitorCount" style="display:inline-block;margin-top:8px">👀 মোট ভিজিটর: …</span> · <a href="/admin">অ্যাডমিন</a></div>
   </div>
 </footer>
 
@@ -757,6 +757,23 @@ document.getElementById("reviewForm").addEventListener("submit", async e => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<!-- Visitor analytics: Vercel Web Analytics (needs Enable in Vercel dashboard) + free CounterAPI visitor counter (no account) -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>
+(function(){
+  var el=document.getElementById("visitorCount");
+  var base="https://counterapi.com/api/almurajfood.vercel.app/view/home";
+  var counted=false;
+  try{counted=sessionStorage.getItem("almuraj-visit-counted")==="1";}catch(e){}
+  var url=base+(counted?"?readOnly=true":"");
+  fetch(url).then(function(r){return r.json()}).then(function(d){
+    try{sessionStorage.setItem("almuraj-visit-counted","1")}catch(e){}
+    if(el&&typeof d.value!=="undefined") el.textContent="👀 মোট ভিজিটর: "+Number(d.value).toLocaleString("bn-BD");
+  }).catch(function(){ if(el) el.textContent=""; });
+})();
 </script>
 </body>
 </html>

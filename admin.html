@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>আলমুরাজ — অ্যাডমিন</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri",sans-serif;background:#eef6e6;color:#17351f}
+header{background:#0b3d24;color:#fff;padding:22px 18px;text-align:center}
+header img{width:150px;max-width:55vw;object-fit:contain}
+h1{font-family:"Noto Serif Bengali",serif;margin:8px 0 2px;font-size:1.7rem}
+main{max-width:900px;margin:0 auto;padding:20px 16px 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+.card{background:#fff;border:1px solid #d7e6c8;border-radius:20px;padding:20px;text-align:center;box-shadow:0 8px 24px rgba(20,70,35,.08)}
+.card .num{font-size:2.2rem;font-weight:800;color:#0b6b35;line-height:1.1}
+.card .label{color:#5a6d5e;font-weight:700;margin-top:6px}
+.box{background:#fff;border:1px solid #d7e6c8;border-radius:20px;padding:20px 22px;margin:16px 0;line-height:1.75}
+.box h2{font-family:"Noto Serif Bengali",serif;margin:0 0 8px;color:#0b3d24}
+a{color:#b4232a;font-weight:700}
+.btn{display:inline-block;background:#0b6b35;color:#fff!important;text-decoration:none;padding:11px 20px;border-radius:999px;margin:6px 6px 0 0}
+.btn.red{background:#c0272d}.small{color:#5a6d5e;font-size:.94rem}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header>
+  <img src="/assets/almuraj-logo.png" alt="আলমুরাজ">
+  <h1>আলমুরাজ অ্যাডমিন</h1>
+  <div>ওয়েবসাইটের ভিজিটর ও গুরুত্বপূর্ণ লিংক এক জায়গায়</div>
+</header>
+<main>
+  <div class="grid">
+    <div class="card"><div class="num" id="total">…</div><div class="label">👀 মোট ভিজিটর</div></div>
+    <div class="card"><div class="num" id="day">…</div><div class="label">আজকের ভিজিট (শেষ ২৪ ঘণ্টা)</div></div>
+    <div class="card"><div class="num" id="week">…</div><div class="label">শেষ ৭ দিনের ভিজিট</div></div>
+    <div class="card"><div class="num" id="month">…</div><div class="label">শেষ ৩০ দিনের ভিজিট</div></div>
+    <div class="card"><div class="num" id="reviews">…</div><div class="label">⭐ প্রকাশিত রিভিউ</div></div>
+  </div>
+
+  <div class="box">
+    <h2>কীভাবে দেখবেন?</h2>
+    <p>এই পেজটা বুকমার্ক করে রাখুন: <a href="https://almurajfood.vercel.app/admin">almurajfood.vercel.app/admin</a><br>
+    এখানেই মোট ভিজিটর, আজকের, ৭ দিনের ও ৩০ দিনের ভিজিট দেখা যাবে। সংখ্যা আজ থেকে গণনা শুরু হয়েছে — আগের ভিজিটর এতে যোগ হবে না।</p>
+    <a class="btn" href="/">ওয়েবসাইট খুলুন</a>
+    <a class="btn red" href="/#reviews">রিভিউ অংশ দেখুন</a>
+  </div>
+
+  <div class="box">
+    <h2>রিভিউ ও ডিলার ফর্ম কোথায় আসে?</h2>
+    <p>কাস্টমার রিভিউ দিলে বা ডিলার ফর্ম পূরণ করলে তা সরাসরি এই ইমেইলে আসে:<br>
+    📧 <a href="mailto:almurajfood@gmail.com">almurajfood@gmail.com</a></p>
+    <p>রিভিউ পছন্দ হলে Muse-কে বলুন “এই রিভিউটা প্রকাশ করো” — তাহলেই তা ওয়েবসাইটে উঠবে।</p>
+    <a class="btn" href="https://www.facebook.com/profile.php?id=61594543751893" target="_blank" rel="noopener">Facebook পেজ</a>
+  </div>
+
+  <div class="box">
+    <h2>খেয়াল রাখুন</h2>
+    <p class="small">এই অ্যাডমিন পেজে কোনো পাসওয়ার্ড নেই, তবে এখানে শুধু ভিজিটরের সংখ্যা আর লিংক আছে — কারো ব্যক্তিগত তথ্য নেই। লিংকটা শুধু নিজের কাছে রাখলেই ভালো। বিস্তারিত অ্যানালিটিক্স (কোন দেশ/শহর থেকে ভিজিটর) চাইলে Vercel ড্যাশবোর্ডে Analytics চালু করতে হবে — সেটা পরে চাইলে করে দেওয়া যাবে।</p>
+  </div>
+</main>
+<script>
+(function(){
+  var base="https://counterapi.com/api/almurajfood.vercel.app/view/home";
+  function set(id,url){
+    fetch(url).then(function(r){return r.json()}).then(function(d){
+      document.getElementById(id).textContent=(typeof d.value!=="undefined"?Number(d.value).toLocaleString("bn-BD"):"—");
+    }).catch(function(){document.getElementById(id).textContent="—"});
+  }
+  set("total",base+"?readOnly=true");
+  set("day",base+"?readOnly=true&timeline=24h");
+  set("week",base+"?readOnly=true&timeline=7d");
+  set("month",base+"?readOnly=true&timeline=30d");
+  fetch("/reviews.json").then(function(r){return r.json()}).then(function(d){
+    document.getElementById("reviews").textContent=Number((d.reviews||[]).length).toLocaleString("bn-BD");
+  }).catch(function(){document.getElementById("reviews").textContent="—"});
+})();
+</script>
+</body>
+</html>
