@@ -385,7 +385,7 @@ footer{background:#1c3a24!important}
  <div class="sec-head">
  <div class="kicker">কাস্টমার রিভিউ</div>
  <h2>আপনাদের মতামতই আমাদের শক্তি</h2>
- <p>আলমুরাজের পণ্য শীঘ্রই আসছে ইনশাআল্লাহ। পণ্য হাতে পেলে আপনার অভিজ্ঞতা এখানে জানান — রিভিউ যাচাই ও অনুমোদনের পর ওয়েবসাইটে প্রকাশিত হবে।</p>
+ <p>আলমুরাজের পণ্য শীঘ্রই আসছে ইনশাআল্লাহ। পণ্য হাতে পেলে আপনার অভিজ্ঞতা এখানে জানান — রিভিউ দিলেই সঙ্গে সঙ্গে ওয়েবসাইটে প্রকাশিত হবে।</p>
  <div class="leaf-rule"></div>
  </div>
  <div class="reviews-grid">
@@ -408,8 +408,6 @@ footer{background:#1c3a24!important}
  <h3 class="serif" style="font-size:1.5rem;font-weight:800">রিভিউ লিখুন</h3>
  <label for="rName">আপনার নাম *</label>
  <input id="rName" required placeholder="যেমন: মো. রহিম উদ্দিন">
- <label for="rPhone">মোবাইল নম্বর (ঐচ্ছিক)</label>
- <input id="rPhone" inputmode="tel" placeholder="01XXXXXXXXX">
  <label for="rArea">এলাকা / জেলা (ঐচ্ছিক)</label>
  <input id="rArea" placeholder="যেমন: ঢাকা">
  <label for="rProduct">পণ্য *</label>
@@ -421,7 +419,7 @@ footer{background:#1c3a24!important}
  <input id="rHoney" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
  <button class="btn btn-red" type="submit" id="reviewBtn">রিভিউ পাঠান</button>
  <div class="form-status" id="reviewStatus" role="status" aria-live="polite"></div>
- <p class="review-note">রিভিউ সরাসরি প্রকাশিত হয় না। আমাদের যাচাই ও অনুমোদনের পর তা ওয়েবসাইটে দেখা যাবে, যাতে ভুয়া বা স্প্যাম রিভিউ না আসে।</p>
+ <p class="review-note">রিভিউ দিলেই তা সঙ্গে সঙ্গে ওয়েবসাইটে প্রকাশিত হবে।</p>
  </form>
  </div>
  </div>
@@ -718,10 +716,6 @@ function renderReviews(){
 }
 reviewFilter.addEventListener("change", renderReviews);
 renderReviews();
-fetch("reviews.json", {cache: "no-cache"})
- .then(r => r.ok ? r.json() : {reviews: []})
- .then(d => { approvedReviews = Array.isArray(d.reviews) ? d.reviews : []; renderReviews(); })
- .catch(() => {});
 
 const starInput = document.getElementById("starInput");
 [1,2,3,4,5].forEach(n => {
@@ -735,45 +729,32 @@ const starInput = document.getElementById("starInput");
  starInput.appendChild(b);
 });
 
+const reviewStartedAt = Date.now();
 document.getElementById("reviewForm").addEventListener("submit", async e => {
  e.preventDefault();
  const v = id => document.getElementById(id).value.trim();
  const statusEl = document.getElementById("reviewStatus");
  const btn = document.getElementById("reviewBtn");
  const show = (cls, html) => { statusEl.className = "form-status show " + cls; statusEl.innerHTML = html; };
- const name = v("rName"), phone = v("rPhone"), area = v("rArea"),
- product = v("rProduct"), comment = v("rComment");
+ const name = v("rName"), area = v("rArea"), product = v("rProduct"), comment = v("rComment");
  if (!name || !comment) { show("err", "অনুগ্রহ করে আপনার নাম ও মতামত লিখুন।"); return; }
  if (!reviewRating) { show("err", "অনুগ্রহ করে স্টারে চাপ দিয়ে রেটিং দিন।"); return; }
- if (phone && !/^[+0-9\u09E6-\u09EF][+0-9\u09E6-\u09EF\s-]{5,}$/.test(phone)) {
- show("err", "মোবাইল নম্বরটি ঠিকমতো লিখুন, অথবা খালি রাখুন।"); return;
- }
- if (v("rHoney")) { show("ok", "ধন্যবাদ! আপনার রিভিউ পাঠানো হয়েছে।"); return; }
  btn.disabled = true;
  const btnText = btn.textContent;
  btn.innerHTML = '<span class="spinner"></span>পাঠানো হচ্ছে…';
- show("sending", '<span class="spinner"></span>আপনার রিভিউ পাঠানো হচ্ছে, এক মুহূর্ত অপেক্ষা করুন…');
+ show("sending", '<span class="spinner"></span>আপনার রিভিউ প্রকাশ করা হচ্ছে, এক মুহূর্ত অপেক্ষা করুন…');
  try {
- await sendFormSubmit({
- "নাম": name,
- "মোবাইল": phone || "—",
- "এলাকা/জেলা": area || "—",
- "পণ্য": "আলমুরাজ " + product,
- "রেটিং": reviewRating + " / 5 স্টার",
- "রিভিউ": comment,
- "কপি-পেস্ট JSON": JSON.stringify({name:name, area:area, product:product, rating:reviewRating, comment:comment, date:new Date().toISOString().slice(0,10)}),
- "_subject": "আলমুরাজ ওয়েবসাইট — নতুন কাস্টমার রিভিউ (অনুমোদন বাকি)",
- "_template": "table",
- "_captcha": "false",
- "_honey": ""
- });
- show("ok", '<span class="success-check">✓</span>ধন্যবাদ! আপনার রিভিউ সফলভাবে পাঠানো হয়েছে। যাচাই ও অনুমোদনের পর তা ওয়েবসাইটে প্রকাশিত হবে ইনশাআল্লাহ।');
+ const res = await fetch("/api/review", { method: "POST", headers: {"Content-Type": "application/json"},
+ body: JSON.stringify({name, area, product, rating: reviewRating, comment, _honey: v("rHoney"), elapsed: Date.now() - reviewStartedAt}) });
+ const data = await res.json().catch(() => ({}));
+ if (!res.ok) throw new Error(data.error || "failed");
+ if (data.review) { approvedReviews.unshift(data.review); renderReviews(); }
+ show("ok", '<span class="success-check">✓</span>ধন্যবাদ! আপনার রিভিউ প্রকাশিত হয়েছে — ওপরে দেখতে পাবেন।');
  e.target.reset();
  reviewRating = 0;
  starInput.querySelectorAll("button").forEach(x => x.classList.remove("on"));
- } catch {
- show("err", "দুঃখিত, রিভিউ পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন, অথবা " +
- '<a data-contact-email href="mailto:almurajfood@gmail.com">almurajfood@gmail.com</a> ঠিকানায় ইমেইল করুন।');
+ } catch (err) {
+ show("err", "দুঃখিত, রিভিউ দেওয়া যায়নি। " + esc(err.message || "আবার চেষ্টা করুন।"));
  } finally {
  btn.disabled = false;
  btn.textContent = btnText;

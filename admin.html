@@ -329,12 +329,11 @@ body.locked .app{visibility:hidden}
  <!-- ===== Reviews ===== -->
  <section id="tab-reviews" class="hidden">
  <div class="panel">
- <h2>⏳ রিভিউ অনুমোদন</h2>
- <p class="hint">কাস্টমার রিভিউ দিলে তা প্রথমে আপনার ইমেইলে আসে: <a href="mailto:almurajfood@gmail.com">almurajfood@gmail.com</a><br>
- ইমেইলের রিভিউটা নিচে যোগ করুন, তারপর <b>✅ অনুমোদন</b> বা <b> বাদ দিন</b> চাপুন। অনুমোদিত রিভিউ প্রকাশের নির্দেশনার সঙ্গে যাবে।</p>
+ <h2>রিভিউ</h2>
+ <p class="hint">কাস্টমার রিভিউ দিলেই তা সঙ্গে সঙ্গে ওয়েবসাইটে প্রকাশিত হয় — ইমেইল বা অনুমোদন লাগে না। নিচে সব প্রকাশিত রিভিউ আছে; ভুয়া হলে <b>মুছে ফেলুন</b> চাপলেই ওয়েবসাইট থেকে চলে যাবে। নিজে রিভিউ যোগ করতে চাইলে নিচের ফর্ম ব্যবহার করুন।</p>
  <div id="pendingList"></div>
- <h3> ইমেইল থেকে রিভিউ যোগ করুন</h3>
- <p class="small">সহজ উপায়: ইমেইলে <b>“কপি-পেস্ট JSON”</b> লাইনের লেখাটা কপি করে নিচে বসান। অথবা নিজে লিখে যোগ করুন।</p>
+ <h3>নিজে রিভিউ যোগ করুন</h3>
+ 
  <label>JSON পেস্ট করুন (ঐচ্ছিক)</label>
  <textarea id="pasteBox" rows="3" placeholder='{"name":"...","product":"...","rating":5,"comment":"..."}'></textarea>
  <button class="btn small" id="pasteBtn" style="margin-top:10px">পেস্ট করা রিভিউ যোগ করুন</button>
@@ -348,13 +347,13 @@ body.locked .app{visibility:hidden}
  </div>
  <label>রিভিউর লেখা *</label>
  <textarea id="mComment" rows="3" placeholder="কাস্টমার যা লিখেছেন…"></textarea>
- <button class="btn" id="addReviewBtn" style="margin-top:14px">অপেক্ষমাণ তালিকায় যোগ করুন</button>
- <h3>✅ অনুমোদিত (প্রকাশের অপেক্ষায়)</h3>
+ <button class="btn" id="addReviewBtn" style="margin-top:14px">সরাসরি প্রকাশ করুন</button>
+ <h3 style="display:none">অনুমোদিত</h3>
  <div id="approvedList"></div>
  </div>
  <div class="panel">
  <h2> প্রকাশিত রিভিউ</h2>
- <p class="hint">গড় রেটিং: <b id="avgRating">—</b> <span class="stars" id="avgStars"></span> · কোনো রিভিউ সরাতে চাইলে চাপুন — প্রকাশের নির্দেশনায় তা বাদ যাবে।</p>
+ <p class="hint">গড় রেটিং: <b id="avgRating">—</b> <span class="stars" id="avgStars"></span> · কোনো রিভিউ সরাতে চাইলে মুছে ফেলুন চাপুন — সঙ্গে সঙ্গে ওয়েবসাইট থেকে চলে যাবে।</p>
  <div id="publishedList"></div>
  <a class="btn ghost" href="/#reviews" target="_blank" rel="noopener">ওয়েবসাইটে রিভিউ দেখুন ↗</a>
  </div>
@@ -364,7 +363,7 @@ body.locked .app{visibility:hidden}
  <section id="tab-dealer" class="hidden">
  <div class="panel">
  <h2>ডিলার ও যোগাযোগ</h2>
- <p class="hint">ডিলার ফর্ম আর রিভিউ — দুটোই আপনার ইমেইলে আসে। এখানে যোগাযোগের তথ্য বদলালে ওয়েবসাইটের সব জায়গায় বদলে যাবে (প্রকাশের পর)।</p>
+ <p class="hint">ডিলার ফর্ম আপনার ইমেইলে আসে; রিভিউ সরাসরি ওয়েবসাইটে প্রকাশিত হয়। এখানে যোগাযোগের তথ্য বদলালে ওয়েবসাইটের সব জায়গায় বদলে যাবে (প্রকাশের পর)।</p>
  <div class="row">
  <div><label>যোগাযোগের ইমেইল</label><input data-set="contactEmail" type="email"></div>
  <div><label>Facebook পেজের নাম</label><input data-set="facebookName"></div>
@@ -508,10 +507,10 @@ function saveNow(){
  var u=sessionStorage.getItem("almuraj_admin_u"),pw=sessionStorage.getItem("almuraj_admin_p");
  if(!u||!pw){toast("আবার লগ আউট করে লগইন করুন — তাহলেই সেভ সরাসরি ওয়েবসাইটে যাবে।");return;}
  saving=true; $("draftText").textContent="সেভ হচ্ছে…";
- var payload=clone(draft); payload.reviews=visiblePublished().concat(approved);
+ var payload=clone(draft); payload.reviews=visiblePublished().concat(approved); payload._baseReviewIds=published.map(function(r){return r.id}).filter(Boolean);
  fetch("/api/data",{method:"POST",headers:{"Content-Type":"application/json","x-admin-user":u,"x-admin-pass":pw},body:JSON.stringify(payload)})
  .then(function(r){if(!r.ok)throw 0;return r.json()})
- .then(function(){live=clone(draft);approved=[];published=payload.reviews;publishedRemoved=[];
+ .then(function(resp){live=clone(draft);approved=[];published=(resp&&resp.reviews)?resp.reviews:payload.reviews;publishedRemoved=[];
   save("almuraj-approved-reviews",approved);save("almuraj-published-removed",publishedRemoved);
   saving=false;renderStatus();renderSummary();renderReviews();toast("সেভ হয়েছে — ওয়েবসাইটে এখনই দেখা যাবে।");})
  .catch(function(){saving=false;renderStatus();toast("সেভ হয়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।");});
@@ -554,7 +553,7 @@ function renderSummary(){
 var TITLES={dashboard:["ড্যাশবোর্ড","আসসালামু আলাইকুম! আপনার ওয়েবসাইটের সব খবর এক নজরে।"],
 products:["পণ্যসমূহ","যোগ, বদল, লুকানো, মুছে ফেলা — সব আপনার হাতে।"],
 texts:["ওয়েবসাইটের লেখা","শিরোনাম, ট্যাগলাইন, স্লোগান — সব বদলান এখান থেকে।"],
-reviews:["রিভিউ","কাস্টমারের মতামত অনুমোদন করুন, ভুয়া রিভিউ বাদ দিন।"],
+reviews:["রিভিউ","রিভিউ দিলেই সঙ্গে সঙ্গে ওয়েবসাইটে প্রকাশিত হয়। ভুয়া রিভিউ এখান থেকে মুছে ফেলুন।"],
 dealer:["ডিলার ও যোগাযোগ","ইমেইল, Facebook পেজ আর ডিলার অংশের লেখা।"],
 publish:["প্রকাশ ও ব্যাকআপ","খসড়া প্রকাশ করুন, ব্যাকআপ নামান বা ফিরিয়ে আনুন।"],
 guide:["সাহায্য","কীভাবে সব কাজ করবেন, সহজ করে।"]};
@@ -729,46 +728,23 @@ function reviewCard(r,badge,actions){
 }
 function renderReviews(){
  var pub=visiblePublished();
- $("pendingCount").textContent=bn(pending.length);
+ if($("pendingCount"))$("pendingCount").textContent=bn(0);
  $("reviewsCount").textContent=bn(pub.length);
- var pill=$("navPending");pill.textContent=bn(pending.length);pill.style.display=pending.length?"inline-flex":"none";
- $("pendingList").innerHTML=pending.length?pending.map(function(r,i){
- return reviewCard(r,["pending","⏳ অনুমোদন বাকি"],
- '<button class="btn small" data-approve="'+i+'">✅ অনুমোদন করুন</button> '+
- '<button class="btn small red" data-reject="'+i+'"> বাদ দিন</button>');
- }).join(""):'<div class="empty">এখন কোনো রিভিউ অনুমোদনের অপেক্ষায় নেই।<br>নতুন রিভিউ এলে ইমেইল থেকে নিচে যোগ করুন।</div>';
- $("approvedList").innerHTML=approved.length?approved.map(function(r,i){
- return reviewCard(r,["ok","✅ অনুমোদিত"],'<button class="btn small ghost" data-unapprove="'+i+'">↩ ফিরিয়ে নিন</button>');
- }).join(""):'<div class="empty">এখনো কোনো রিভিউ অনুমোদন করেননি।</div>';
+ var pill=$("navPending");if(pill)pill.style.display="none";
+ $("pendingList").innerHTML="";
+ $("approvedList").innerHTML="";
  $("publishedList").innerHTML=pub.length?pub.map(function(r){
- return reviewCard(r,["ok"," প্রকাশিত"],'<button class="btn small ghost" data-remove-pub="'+esc(keyOf(r))+'"> সরিয়ে ফেলুন</button>');
- }).join(""):'<div class="empty">এখনো কোনো রিভিউ প্রকাশিত হয়নি।</div>';
+ return reviewCard(r,["ok","প্রকাশিত"],'<button class="btn small red" data-remove-pub="'+esc(keyOf(r))+'">মুছে ফেলুন</button>');
+ }).join(""):'<div class="empty">এখনো কোনো রিভিউ প্রকাশিত হয়নি। কাস্টমার রিভিউ দিলেই এখানে ও ওয়েবসাইটে দেখা যাবে।</div>';
  if(pub.length){
- var avg=pub.reduce(function(a,r){return a+(+r.rating||0)},0)/pub.length;
+ var avg=pub.reduce(function(x,r){return x+(+r.rating||0)},0)/pub.length;
  $("avgRating").textContent=bn(avg.toFixed(1))+" / "+bn(5);
  $("avgStars").innerHTML=stars(avg);
  }else{$("avgRating").textContent="—";$("avgStars").innerHTML=""}
- document.querySelectorAll("[data-approve]").forEach(function(b){b.onclick=function(){
- approved.push(pending.splice(+b.dataset.approve,1)[0]);
- save("almuraj-pending-reviews",pending);save("almuraj-approved-reviews",approved);
- renderReviews();renderStatus();renderSummary();
- toast("✅ অনুমোদন হয়েছে! প্রকাশের নির্দেশনায় যাবে।");
- }});
- document.querySelectorAll("[data-reject]").forEach(function(b){b.onclick=function(){
- if(!confirm("এই রিভিউটা বাদ দেবেন?"))return;
- pending.splice(+b.dataset.reject,1);save("almuraj-pending-reviews",pending);renderReviews();
- toast(" রিভিউ বাদ দেওয়া হয়েছে।");
- }});
- document.querySelectorAll("[data-unapprove]").forEach(function(b){b.onclick=function(){
- pending.push(approved.splice(+b.dataset.unapprove,1)[0]);
- save("almuraj-pending-reviews",pending);save("almuraj-approved-reviews",approved);
- renderReviews();renderStatus();renderSummary();
- }});
  document.querySelectorAll("[data-remove-pub]").forEach(function(b){b.onclick=function(){
- if(!confirm("প্রকাশিত রিভিউটা ওয়েবসাইট থেকে সরিয়ে ফেলবেন? (প্রকাশের পর কার্যকর হবে)"))return;
+ if(!confirm("এই রিভিউটা ওয়েবসাইট থেকে মুছে ফেলবেন?"))return;
  publishedRemoved.push(b.dataset.removePub);save("almuraj-published-removed",publishedRemoved);
- renderReviews();renderStatus();renderSummary();
- toast(" সরানোর জন্য চিহ্নিত — প্রকাশ করলেই চলে যাবে।");
+ renderReviews();renderStatus();renderSummary();saveNow();
  }});
 }
 function fillReviewProducts(){
@@ -789,8 +765,8 @@ function addPending(r){
  r.product=(r.product||"").replace(/^আলমুরাজ\s*/,"");
  r.rating=Math.max(1,Math.min(5,Math.round(+r.rating)||0));
  r.date=r.date||new Date().toISOString().slice(0,10);
- pending.push(r);save("almuraj-pending-reviews",pending);renderReviews();
- toast(" রিভিউ অপেক্ষমাণ তালিকায় যোগ হয়েছে।");
+ r.id="r"+Date.now().toString(36);published.unshift(r);renderReviews();saveNow();
+ toast("রিভিউ প্রকাশ করা হচ্ছে…");
  return true;
 }
 $("addReviewBtn").onclick=function(){
@@ -901,16 +877,6 @@ fetch("/api/data",{cache:"no-store"}).then(function(r){return r.ok?r.json():null
  toast("⚠ লাইভ তথ্য লোড হয়নি — ইন্টারনেট দেখে আবার খুলুন।");
  $("draftText").textContent="লোড হয়নি";
 });
-fetch("/reviews.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
- published=Array.isArray(d.reviews)?d.reviews:[];renderReviews();renderStatus();renderSummary();
-}).catch(function(){});
-fetch("/pending-reviews.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
- var seen={};pending.concat(approved).forEach(function(r){seen[keyOf(r)]=1});
- (Array.isArray(d.pending)?d.pending:[]).forEach(function(r){
- if(r&&r.name&&r.comment&&!seen[keyOf(r)])pending.push(r);
- });
- save("almuraj-pending-reviews",pending);renderReviews();
-}).catch(function(){});
 })();
 </script>
 <div class="bottomnav" id="bottomNav"><button data-tab="dashboard"><span></span>ড্যাশবোর্ড</button><button data-tab="products"><span></span>পণ্য</button><button data-tab="reviews"><span></span>রিভিউ</button><button data-tab="publish"><span></span>প্রকাশ</button></div></body>
