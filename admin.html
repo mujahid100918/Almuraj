@@ -643,6 +643,17 @@ html.nocolor .live-badge{background:var(--glass2);color:var(--ink)}
  <p class="small" style="margin-top:8px">ছবি নিজে থেকে ছোট করে নেওয়া হবে।<br>ছবি না দিলে আইকন দেখাবে।</p>
  </div>
  </div>
+ <label>পণ্যের ভিডিও (প্রোডাক্টে চাপ দিলে চলবে)</label>
+ <div style="display:grid;gap:10px">
+ <input id="eVideoUrl" placeholder="ভিডিও লিংক দিন — YouTube বা সরাসরি .mp4 লিংক (খালি রাখলে তৈরি ভিডিও চলবে)">
+ <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+ <label class="btn ghost small" style="margin:0;cursor:pointer"> ভিডিও আপলোড করুন<input type="file" id="eVideoFile" accept="video/*" hidden></label>
+ <button class="btn ghost small" id="eVideoClear" type="button">ভিডিও সরান</button>
+ <span class="small" id="eVideoInfo"></span>
+ </div>
+ <video id="eVideoPrev" controls muted loop playsinline style="display:none;width:100%;max-height:240px;border-radius:14px;background:#000"></video>
+ <p class="small">নিজের ইচ্ছামতো ভিডিও বদলাতে পারবেন: লিংক দিন, অথবা ফোন/কম্পিউটার থেকে ছোট ভিডিও (সর্বোচ্চ ১.৫ MB) আপলোড করুন। বড় ভিডিও হলে YouTube-এ তুলে লিংক দিন। “ভিডিও সরান” দিলে ওই পণ্যে ভিডিও চলবে না। সেভ করলেই ওয়েবসাইটে বদলে যাবে।</p>
+ </div>
  <label style="display:flex;align-items:center;gap:12px;cursor:pointer"><span class="switch"><input type="checkbox" id="eVisible"><span></span></span> ওয়েবসাইটে দেখান</label>
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
  <button class="btn" id="eSave"> খসড়ায় জমা রাখুন</button>
@@ -855,7 +866,7 @@ $("pSearch").addEventListener("input",renderProducts);
 $("addProductBtn").onclick=function(){openEditor(-1)};
 
 /* editor */
-var editIdx=-1, editImg="";
+var editIdx=-1, editImg="", editVideo="";
 function openEditor(i){
  editIdx=i;
  var p=i>=0?draft.products[i]:{name:"",cat:"স্ন্যাকস",desc:"",badge:"শীঘ্রই আসছে",keys:"",icon:"",tone:"",visible:true};
@@ -864,6 +875,9 @@ function openEditor(i){
  $("eBadge").value=p.badge||"";$("eKeys").value=p.keys||"";$("eIcon").value=p.icon||"";
  $("eTone").value=p.tone||"";$("eVisible").checked=p.visible!==false;
  editImg=p.img||"";
+ editVideo=p.videoUrl||"";
+ $("eVideoUrl").value=(editVideo&&editVideo.indexOf("data:")!==0&&editVideo!=="none")?editVideo:"";
+ updateVideoPrev();
  var src=imgSrc(p);
  $("eImgPrev").src=src||"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#eaf5e2"/><text x="60" y="74" font-size="44" text-anchor="middle">'+(p.icon||"")+"</text></svg>");
  $("editorOverlay").classList.add("show");
@@ -883,6 +897,22 @@ $("eImgFile").addEventListener("change",function(){
  img.src=url; this.value="";
 });
 $("eImgClear").onclick=function(){editImg="";$("eImgPrev").src="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#eaf5e2"/><text x="60" y="74" font-size="44" text-anchor="middle">'+($("eIcon").value||"")+"</text></svg>");toast("ছবি সরানো হয়েছে — আইকন দেখাবে।")};
+
+function updateVideoPrev(){
+ var v=$("eVideoPrev"),info=$("eVideoInfo"),url=$("eVideoUrl").value.trim();
+ var src=url||(editVideo&&editVideo!=="none"?editVideo:"");
+ if(src){v.src=src;v.style.display="block"}else{v.removeAttribute("src");v.style.display="none"}
+ info.textContent=editVideo==="none"?"ভিডিও বন্ধ করা আছে।":(editVideo&&editVideo.indexOf("data:")===0?"আপলোড করা ভিডিও বসানো আছে।":(url?"লিংকের ভিডিও বসানো আছে।":"তৈরি ভিডিও চলবে।"));
+}
+$("eVideoUrl").addEventListener("input",function(){if(this.value.trim())editVideo="";updateVideoPrev()});
+$("eVideoFile").addEventListener("change",function(){
+ var f=this.files[0]; if(!f)return;
+ if(f.size>1500000){toast("ভিডিওটা বড় — ১.৫ MB-এর ছোট ভিডিও দিন, অথবা YouTube লিংক দিন।");this.value="";return}
+ var r=new FileReader();
+ r.onload=function(){editVideo=r.result;$("eVideoUrl").value="";updateVideoPrev();toast(" ভিডিও বসানো হয়েছে। সেভ করুন।")};
+ r.readAsDataURL(f); this.value="";
+});
+$("eVideoClear").onclick=function(){editVideo="none";$("eVideoUrl").value="";updateVideoPrev();toast("ভিডিও সরানো হয়েছে — সেভ করলে ওই পণ্যে ভিডিও চলবে না।")};
 $("eSave").onclick=function(){
  var name=$("eName").value.trim(),cat=$("eCat").value.trim();
  if(!name||!cat){toast("পণ্যের নাম আর ক্যাটাগরি লাগবে।");return}
@@ -892,6 +922,8 @@ $("eSave").onclick=function(){
  icon:$("eIcon").value.trim()||"",tone:$("eTone").value,visible:$("eVisible").checked,
  imgKey:editImg?"":(old.imgKey||"")};
  if(editImg)p.img=editImg;
+ var vUrl=$("eVideoUrl").value.trim();
+ p.videoUrl=vUrl||editVideo||"";
  if(editIdx>=0)draft.products[editIdx]=p;else draft.products.push(p);
  persist();renderProducts();
  $("editorOverlay").classList.remove("show");
